@@ -1,34 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 
-import produtoPrincipalMockup from "@/assets/bonus-mockup-01.png.asset.json";
+import produtoPrincipalMockup from "@/assets/psicofarmacos-por-dentro-ciencia-visual.webp";
 import mapa01 from "@/assets/mapa-01.jpg";
 import mapa02 from "@/assets/mapa-02.jpg";
 import mapa03 from "@/assets/mapa-03.jpg";
 import mapa04 from "@/assets/mapa-04.jpg";
 import mapa05 from "@/assets/mapa-05.jpg";
 import mapa06 from "@/assets/mapa-06.jpg";
-import bonus01Mockup from "@/assets/bonus-mockup-neurotransmissores.png.asset.json";
-import bonus02Mockup from "@/assets/bonus-mockup-02.png.asset.json";
-import bonus03Mockup from "@/assets/bonus-mockup-03.png.asset.json";
-import bonus04Mockup from "@/assets/bonus-mockup-04.png.asset.json";
-import garantia from "@/assets/garantia-30.png";
-import mapaBuspirona from "@/assets/buspirona_mapa_visual_da_ansiedade.webp.asset.json";
-import mapaEscitalopram from "@/assets/escitalopram_mapa_visual_da_serotonina.webp.asset.json";
-import mapaFluoxetina from "@/assets/fluoxetina_mapa_visual_da_sinapse.webp.asset.json";
-import mapaCitalopram from "@/assets/mapa_neon_do_citalopram_e_serotonina.webp.asset.json";
-import mapaBupropiona from "@/assets/mapa_visual_da_bupropiona_nos_neurônios.webp.asset.json";
-import mapaCarbamazepina from "@/assets/mapa_visual_da_carbamazepina.webp.asset.json";
-import mapaDopamina from "@/assets/mapa_visual_da_dopamina.webp.asset.json";
-import mapaClonazepam from "@/assets/mapa_visual_do_clonazepam.webp.asset.json";
-import mapaBloqueioAlfa1 from "@/assets/bloqueio_alfa_1_e_hipotensão_ortostática.webp.asset.json";
-import mapaBloqueioD2 from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.webp.asset.json";
-import depoimentoJoaoPedro from "@/assets/depoimento-joao-pedro.png.asset.json";
-import depoimentoBianca from "@/assets/depoimento-bianca.png.asset.json";
-import depoimentoAline from "@/assets/depoimento-aline.png.asset.json";
-import depoimentoMariana from "@/assets/depoimento-mariana.png.asset.json";
-import depoimentoJulia from "@/assets/depoimento-julia.png.asset.json";
-import depoimentoBruno from "@/assets/depoimento-bruno.png.asset.json";
+import bonus01Mockup from "@/assets/guia-neon-neurotransmissores.webp";
+import bonus02Mockup from "@/assets/guia-neon-psicofarmacos-receptores.webp";
+import bonus03Mockup from "@/assets/guia-neon-psicofarmacos-preventivos.webp";
+import bonus04Mockup from "@/assets/poster-neon-psicofarmacos.webp";
+import garantia from "@/assets/garantia-30.webp";
+import mapaBuspirona from "@/assets/buspirona_mapa_visual_da_ansiedade.webp";
+import mapaEscitalopram from "@/assets/escitalopram_mapa_visual_da_serotonina.webp";
+import mapaFluoxetina from "@/assets/fluoxetina_mapa_visual_da_sinapse.webp";
+import mapaCitalopram from "@/assets/mapa_neon_do_citalopram_e_serotonina.webp";
+import mapaBupropiona from "@/assets/mapa_visual_da_bupropiona_nos_neurônios.webp";
+import mapaCarbamazepina from "@/assets/mapa_visual_da_carbamazepina.webp";
+import mapaDopamina from "@/assets/mapa_visual_da_dopamina.webp";
+import mapaClonazepam from "@/assets/mapa_visual_do_clonazepam.webp";
+import mapaBloqueioAlfa1 from "@/assets/bloqueio_alfa_1_e_hipotensão_ortostática.webp";
+import mapaBloqueioD2 from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.webp";
+import depoimentoJoaoPedro from "@/assets/depoimento-joao-pedro.webp";
+import depoimentoBianca from "@/assets/depoimento-bianca.webp";
+import depoimentoAline from "@/assets/depoimento-aline.webp";
+import depoimentoMariana from "@/assets/depoimento-mariana.webp";
+import depoimentoJulia from "@/assets/depoimento-julia.webp";
+import depoimentoBruno from "@/assets/depoimento-bruno.webp";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,20 +49,222 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "preload", as: "image", href: heroProduto, fetchPriority: "high" }],
   }),
   component: Index,
 });
 
 const CTA_HREF = "#planos";
-const CHECKOUT_BASICO = "https://pay.wiapy.com/8dHlBmQF5Lwg";
-const CHECKOUT_PRO = "https://pay.wiapy.com/_qWyJetb7V6";
-const heroProduto = produtoPrincipalMockup.url;
+const CHECKOUT_BASICO = "https://app.zuptos.com.br/checkout/c5206cde71eadc83";
+const CHECKOUT_PRO = "https://app.zuptos.com.br/checkout/ca106b3ab212a766";
+const CHECKOUT_PRO_PROMO = "https://app.zuptos.com.br/checkout/9ccf98ec57105650";
+const heroProduto = produtoPrincipalMockup;
 
-function Cta({ label = "QUERO MEUS 60 MAPAS VISUAIS", href = CTA_HREF }: { label?: string; href?: string }) {
+const MARKETING_PARAMS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "utm_id",
+  "fbclid",
+  "gclid",
+  "ttclid",
+  "msclkid",
+] as const;
+
+const socialProofEvents = [
+  { name: "Mariana", city: "Belo Horizonte", plan: "Plano Completo" },
+  { name: "Lucas", city: "Curitiba", plan: "Plano Básico" },
+  { name: "Ana Paula", city: "Recife", plan: "Plano Completo" },
+  { name: "Rafael", city: "Campinas", plan: "Plano Completo" },
+  { name: "Bianca", city: "São Paulo", plan: "Plano Básico" },
+  { name: "Camila", city: "Fortaleza", plan: "Plano Completo" },
+  { name: "João Pedro", city: "Goiânia", plan: "Plano Completo" },
+  { name: "Aline", city: "Porto Alegre", plan: "Plano Básico" },
+] as const;
+
+function Cta({
+  label = "QUERO MEUS 60 MAPAS VISUAIS",
+  href = CTA_HREF,
+  checkout,
+  onClick,
+}: {
+  label?: string;
+  href?: string;
+  checkout?: { contentName: string; value: number };
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const trackedHref = useMarketingHref(href);
+
   return (
-    <a href={href} className="btn-cta" target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+    <a
+      href={trackedHref}
+      className="btn-cta"
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        if (!checkout) return;
+        trackMetaEvent("InitiateCheckout", {
+          content_name: checkout.contentName,
+          content_category: "checkout",
+          currency: "BRL",
+          value: checkout.value,
+        });
+      }}
+    >
       {label}
     </a>
+  );
+}
+
+function useMarketingHref(href: string) {
+  const [trackedHref, setTrackedHref] = useState(href);
+
+  useEffect(() => {
+    setTrackedHref(addMarketingParamsToHref(href));
+  }, [href]);
+
+  return trackedHref;
+}
+
+function addMarketingParamsToHref(href: string) {
+  if (typeof window === "undefined" || !href.startsWith("http")) return href;
+
+  const currentParams = new URLSearchParams(window.location.search);
+  const url = new URL(href);
+
+  for (const param of MARKETING_PARAMS) {
+    const value = currentParams.get(param);
+    if (value && !url.searchParams.has(param)) {
+      url.searchParams.set(param, value);
+    }
+  }
+
+  return url.toString();
+}
+
+function BasicPlanDownsellPopup({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
+  const promoCheckoutHref = useMarketingHref(CHECKOUT_PRO_PROMO);
+  const basicCheckoutHref = useMarketingHref(CHECKOUT_BASICO);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const trackPromoCheckout = () => {
+    trackMetaEvent("InitiateCheckout", {
+      content_name: "Plano Pro Promocional",
+      content_category: "checkout",
+      currency: "BRL",
+      value: 14.9,
+    });
+  };
+
+  const trackBasicCheckout = () => {
+    trackMetaEvent("InitiateCheckout", {
+      content_name: "Plano Básico",
+      content_category: "checkout",
+      currency: "BRL",
+      value: 9.9,
+    });
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[70] flex items-end justify-center bg-[oklch(0.08_0.035_259/0.82)] px-3 py-3 backdrop-blur-sm sm:items-center"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="basic-downsell-title"
+    >
+      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-[0_24px_80px_-28px_color-mix(in_oklab,var(--sinapse)_70%,transparent)]">
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/70 text-lg leading-none text-muted-foreground backdrop-blur transition hover:text-foreground"
+          aria-label="Fechar oferta"
+        >
+          ×
+        </button>
+
+        <div className="bg-[image:var(--gradient-neon)] px-5 py-3 text-center text-[oklch(0.15_0.04_259)]">
+          <p className="font-display text-sm font-bold uppercase tracking-[0.08em]">
+            Oferta liberada antes do checkout
+          </p>
+        </div>
+
+        <div className="p-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+            Upgrade estratégico
+          </p>
+          <h2 id="basic-downsell-title" className="mt-2 font-display text-3xl font-bold uppercase leading-none">
+            Leve o Plano Pro com bônus por <span className="text-gradient">R$ 14,90</span>
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Por só R$ 5,00 a mais que o Básico, você recebe os 60 mapas e ainda leva os bônus de
+            neurotransmissores, comparação rápida e revisão expressa.
+          </p>
+
+          <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+            {["60 mapas", "4 bônus", "Acesso imediato"].map((item) => (
+              <div key={item} className="rounded-xl border border-border bg-background/35 px-2 py-3">
+                <p className="text-xs font-semibold">{item}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 rounded-xl border border-accent/35 bg-accent/10 p-3">
+            <p className="text-sm">
+              <span className="text-muted-foreground line-through">R$ 19,90</span>{" "}
+              <strong className="text-accent">hoje por R$ 14,90</strong>
+            </p>
+          </div>
+
+          <div className="mt-5 space-y-3">
+            <a
+              href={promoCheckoutHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackPromoCheckout}
+              className="btn-cta"
+            >
+              PEGAR PLANO PRO POR R$ 14,90
+            </a>
+            <a
+              href={basicCheckoutHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackBasicCheckout}
+              className="flex w-full items-center justify-center rounded-full border border-border px-4 py-3 text-center text-sm font-semibold text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
+            >
+              Não, continuar com o Plano Básico por R$ 9,90
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -114,6 +317,53 @@ function UrgencyBanner() {
   );
 }
 
+function SocialProofToast() {
+  const [eventIndex, setEventIndex] = useState(0);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    const showToast = () => {
+      setVisible(true);
+      window.setTimeout(() => setVisible(false), 5200);
+      setEventIndex((current) => (current + 1) % socialProofEvents.length);
+    };
+
+    const initialTimer = window.setTimeout(showToast, 7000);
+    const interval = window.setInterval(showToast, 24000);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  const event = socialProofEvents[eventIndex];
+
+  return (
+    <div
+      aria-live="polite"
+      className={`fixed bottom-4 left-3 right-3 z-40 mx-auto max-w-sm transition-all duration-500 ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+      }`}
+    >
+      <div className="rounded-xl border border-primary/30 bg-card/95 px-4 py-3 shadow-[var(--shadow-neural)] backdrop-blur">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[image:var(--gradient-neon)] text-sm font-bold text-[oklch(0.15_0.04_259)]">
+            ✓
+          </span>
+          <p className="text-sm leading-snug text-foreground">
+            <strong>{event.name}</strong>, de {event.city}, acabou de comprar o{" "}
+            <strong className="text-primary">{event.plan}</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const temas = [
   ["Receptores", "Como o remédio encaixa e o que acontece depois"],
   ["Agonismo × Antagonismo", "A diferença que muda todo o efeito"],
@@ -153,10 +403,10 @@ const confirmacao = [
 ];
 
 const bonusList = [
-  [bonus01Mockup.url, "Guia Rápido de Neurotransmissores", "Serotonina, dopamina, noradrenalina, GABA e glutamato em consulta visual.", "R$ 37,00"],
-  [bonus02Mockup.url, "Tabela Visual de Receptores e Alvos", "Uma visão prática de 5-HT, D2, H1, M1, GABA-A e outros alvos clínicos.", "R$ 29,00"],
-  [bonus03Mockup.url, "Protocolos de Monitorização e Segurança", "QT, clozapina, lítio, interações e sinais de alerta para consulta rápida.", "R$ 27,00"],
-  [bonus04Mockup.url, "Pôster Resumo dos Psicofármacos", "Uma visão geral das classes e alvos para deixar sempre à vista.", "R$ 24,00"],
+  [bonus01Mockup, "Guia Rápido de Neurotransmissores", "Serotonina, dopamina, noradrenalina, GABA e glutamato em consulta visual.", "R$ 37,00"],
+  [bonus02Mockup, "Tabela Visual de Receptores e Alvos", "Uma visão prática de 5-HT, D2, H1, M1, GABA-A e outros alvos clínicos.", "R$ 29,00"],
+  [bonus03Mockup, "Protocolos de Monitorização e Segurança", "QT, clozapina, lítio, interações e sinais de alerta para consulta rápida.", "R$ 27,00"],
+  [bonus04Mockup, "Pôster Resumo dos Psicofármacos", "Uma visão geral das classes e alvos para deixar sempre à vista.", "R$ 24,00"],
 ];
 
 const itensPrincipais = [
@@ -199,10 +449,17 @@ const faq = [
 
 function Index() {
   const [open, setOpen] = useState<number | null>(0);
+  const [showBasicOffer, setShowBasicOffer] = useState(false);
+
+  useEffect(() => {
+    trackMetaEvent("PageView");
+  }, []);
 
   return (
     <>
       <UrgencyBanner />
+      <SocialProofToast />
+      <BasicPlanDownsellPopup open={showBasicOffer} onClose={() => setShowBasicOffer(false)} />
       <main className="mx-auto w-full max-w-lg px-4 pb-16 pt-12">
         {/* DOBRA 1 — PROMESSA */}
       <section className="pt-10 text-center">
@@ -243,8 +500,8 @@ function Index() {
           O que você vai <span className="text-gradient">encontrar</span>
         </h2>
         <div className="mt-5 space-y-3">
-          <Marquee imgs={[mapaBuspirona.url, mapaEscitalopram.url, mapaFluoxetina.url, mapaCitalopram.url, mapaBupropiona.url]} />
-          <Marquee imgs={[mapaCarbamazepina.url, mapaDopamina.url, mapaClonazepam.url, mapaBloqueioAlfa1.url, mapaBloqueioD2.url]} reverse />
+          <Marquee imgs={[mapaBuspirona, mapaEscitalopram, mapaFluoxetina, mapaCitalopram, mapaBupropiona]} />
+          <Marquee imgs={[mapaCarbamazepina, mapaDopamina, mapaClonazepam, mapaBloqueioAlfa1, mapaBloqueioD2]} reverse />
         </div>
         <p className="mt-5 text-center text-sm text-muted-foreground">
           Os 60 mapas cobrem do básico ao que mais cai em prova e mais confunde na prática:
@@ -314,7 +571,7 @@ function Index() {
         <div className="mt-5 space-y-3">
           <div className="relative -mx-4 overflow-hidden py-1">
             <div className="marquee-track">
-              {[depoimentoJoaoPedro.url, depoimentoBianca.url, depoimentoAline.url, depoimentoJoaoPedro.url, depoimentoBianca.url, depoimentoAline.url].map((src, i) => (
+              {[depoimentoJoaoPedro, depoimentoBianca, depoimentoAline, depoimentoJoaoPedro, depoimentoBianca, depoimentoAline].map((src, i) => (
                 <img
                   key={i}
                   src={src}
@@ -329,7 +586,7 @@ function Index() {
           </div>
           <div className="relative -mx-4 overflow-hidden py-1">
             <div className="marquee-track" style={{ animationDirection: "reverse" }}>
-              {[depoimentoMariana.url, depoimentoJulia.url, depoimentoBruno.url, depoimentoMariana.url, depoimentoJulia.url, depoimentoBruno.url].map((src, i) => (
+              {[depoimentoMariana, depoimentoJulia, depoimentoBruno, depoimentoMariana, depoimentoJulia, depoimentoBruno].map((src, i) => (
                 <img
                   key={i}
                   src={src}
@@ -460,7 +717,20 @@ function Index() {
           <p className="font-display text-4xl font-bold">R$ 9,90</p>
           <p className="text-xs text-muted-foreground">Pagamento único • à vista</p>
           <div className="mt-4">
-            <Cta label="QUERO O PLANO BÁSICO" href={CHECKOUT_BASICO} />
+            <Cta
+              label="QUERO O PLANO BÁSICO"
+              href={CHECKOUT_BASICO}
+              onClick={(event) => {
+                event.preventDefault();
+                trackMetaEvent("ViewContent", {
+                  content_name: "Popup Plano Pro Promocional",
+                  content_category: "downsell",
+                  currency: "BRL",
+                  value: 14.9,
+                });
+                setShowBasicOffer(true);
+              }}
+            />
           </div>
         </div>
 
@@ -506,7 +776,11 @@ function Index() {
           <p className="font-display text-5xl font-bold text-gradient">R$ 19,90</p>
           <p className="text-xs text-muted-foreground">Pagamento único • à vista</p>
           <div className="mt-4">
-            <Cta label="QUERO O PLANO COMPLETO" href={CHECKOUT_PRO} />
+            <Cta
+              label="QUERO O PLANO COMPLETO"
+              href={CHECKOUT_PRO}
+              checkout={{ contentName: "Plano Pro", value: 19.9 }}
+            />
           </div>
         </div>
 

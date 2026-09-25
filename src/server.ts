@@ -44,12 +44,30 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+function withLandingPageCache(request: Request, response: Response): Response {
+  if (request.method !== "GET" || response.status !== 200) return response;
+
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/html")) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set("cache-control", "public, max-age=0");
+  headers.set("cdn-cache-control", "public, max-age=3600, stale-while-revalidate=86400");
+  headers.set("vercel-cdn-cache-control", "public, max-age=3600, stale-while-revalidate=86400");
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withLandingPageCache(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
