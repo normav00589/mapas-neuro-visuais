@@ -12,6 +12,10 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const CASHFLOW_SCRIPT_SRC =
+  "https://cashflow.mentoriaprocesso.com/t/p.js?w=5c96780b-49d3-4d2e-822c-fa4209c665dc&o=84566c6d-266e-4198-a5f2-038e4c41cd3d";
+const CASHFLOW_OFFER_ID = "84566c6d-266e-4198-a5f2-038e4c41cd3d";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -87,6 +91,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://cashflow.mentoriaprocesso.com" },
+      { rel: "dns-prefetch", href: "https://cashflow.mentoriaprocesso.com" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -122,6 +128,25 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <CashflowTracker />
     </QueryClientProvider>
   );
+}
+
+function CashflowTracker() {
+  useEffect(() => {
+    if (document.querySelector(`script[src="${CASHFLOW_SCRIPT_SRC}"]`)) return;
+
+    const script = document.createElement("script");
+    script.src = CASHFLOW_SCRIPT_SRC;
+    script.async = true;
+    script.setAttribute("data-offer", CASHFLOW_OFFER_ID);
+    script.setAttribute("data-nowprocket", "");
+    script.setAttribute("data-no-minify", "1");
+    script.setAttribute("data-no-optimize", "1");
+    script.setAttribute("data-cfasync", "false");
+    document.body.appendChild(script);
+  }, []);
+
+  return null;
 }

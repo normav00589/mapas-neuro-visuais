@@ -29,7 +29,6 @@ import depoimentoAline from "@/assets/depoimento-aline.webp";
 import depoimentoMariana from "@/assets/depoimento-mariana.webp";
 import depoimentoJulia from "@/assets/depoimento-julia.webp";
 import depoimentoBruno from "@/assets/depoimento-bruno.webp";
-import { trackMetaEvent } from "@/lib/meta-pixel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -87,12 +86,10 @@ const socialProofEvents = [
 function Cta({
   label = "QUERO MEUS 60 MAPAS VISUAIS",
   href = CTA_HREF,
-  checkout,
   onClick,
 }: {
   label?: string;
   href?: string;
-  checkout?: { contentName: string; value: number };
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const trackedHref = useMarketingHref(href);
@@ -105,14 +102,6 @@ function Cta({
       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
       onClick={(event) => {
         onClick?.(event);
-        if (event.defaultPrevented) return;
-        if (!checkout) return;
-        trackMetaEvent("InitiateCheckout", {
-          content_name: checkout.contentName,
-          content_category: "checkout",
-          currency: "BRL",
-          value: checkout.value,
-        });
       }}
     >
       {label}
@@ -174,24 +163,6 @@ function BasicPlanDownsellPopup({
 
   if (!open) return null;
 
-  const trackPromoCheckout = () => {
-    trackMetaEvent("InitiateCheckout", {
-      content_name: "Plano Pro Promocional",
-      content_category: "checkout",
-      currency: "BRL",
-      value: 14.9,
-    });
-  };
-
-  const trackBasicCheckout = () => {
-    trackMetaEvent("InitiateCheckout", {
-      content_name: "Plano Básico",
-      content_category: "checkout",
-      currency: "BRL",
-      value: 9.9,
-    });
-  };
-
   return (
     <div
       className="fixed inset-0 z-[70] flex items-end justify-center bg-[oklch(0.08_0.035_259/0.82)] px-3 py-3 backdrop-blur-sm sm:items-center"
@@ -247,7 +218,6 @@ function BasicPlanDownsellPopup({
               href={promoCheckoutHref}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={trackPromoCheckout}
               className="btn-cta"
             >
               PEGAR PLANO PRO POR R$ 14,90
@@ -256,7 +226,6 @@ function BasicPlanDownsellPopup({
               href={basicCheckoutHref}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={trackBasicCheckout}
               className="flex w-full items-center justify-center rounded-full border border-border px-4 py-3 text-center text-sm font-semibold text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
             >
               Não, continuar com o Plano Básico por R$ 9,90
@@ -450,10 +419,6 @@ const faq = [
 function Index() {
   const [open, setOpen] = useState<number | null>(0);
   const [showBasicOffer, setShowBasicOffer] = useState(false);
-
-  useEffect(() => {
-    trackMetaEvent("PageView");
-  }, []);
 
   return (
     <>
@@ -722,12 +687,6 @@ function Index() {
               href={CHECKOUT_BASICO}
               onClick={(event) => {
                 event.preventDefault();
-                trackMetaEvent("ViewContent", {
-                  content_name: "Popup Plano Pro Promocional",
-                  content_category: "downsell",
-                  currency: "BRL",
-                  value: 14.9,
-                });
                 setShowBasicOffer(true);
               }}
             />
@@ -779,7 +738,6 @@ function Index() {
             <Cta
               label="QUERO O PLANO COMPLETO"
               href={CHECKOUT_PRO}
-              checkout={{ contentName: "Plano Pro", value: 19.9 }}
             />
           </div>
         </div>
