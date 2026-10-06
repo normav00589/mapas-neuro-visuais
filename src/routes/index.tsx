@@ -251,6 +251,8 @@ function Marquee({ imgs, reverse = false }: { imgs: string[]; reverse?: boolean 
             src={src}
             alt="Exemplo de mapa visual de psicofarmacologia"
             loading="lazy"
+            decoding="async"
+            fetchPriority="low"
             width={768}
             height={1024}
             className="h-56 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
@@ -542,6 +544,8 @@ function Index() {
                   src={src}
                   alt="Depoimento de aluno do Psicofármacos por Dentro"
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   width={471}
                   height={836}
                   className="h-80 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
@@ -557,6 +561,8 @@ function Index() {
                   src={src}
                   alt="Depoimento de aluno do Psicofármacos por Dentro"
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   width={471}
                   height={836}
                   className="h-80 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
@@ -593,6 +599,8 @@ function Index() {
             src={heroProduto}
             alt="Tudo que você recebe no Psicofármacos por Dentro"
             loading="lazy"
+            decoding="async"
+            fetchPriority="low"
             width={1024}
             height={1024}
             className="mx-auto mt-3 w-64"
@@ -636,6 +644,8 @@ function Index() {
                 src={img as string}
                 alt={titulo as string}
                 loading="lazy"
+                decoding="async"
+                fetchPriority="low"
                 width={512}
                 height={512}
                 className="mx-auto mt-2 aspect-square w-full rounded-xl object-cover"
@@ -709,6 +719,8 @@ function Index() {
             src={heroProduto}
             alt="Plano completo do Psicofármacos por Dentro"
             loading="lazy"
+            decoding="async"
+            fetchPriority="low"
             width={1024}
             height={1024}
             className="mx-auto my-3 w-52"
@@ -754,6 +766,8 @@ function Index() {
           src={garantia}
           alt="Selo de garantia de 30 dias"
           loading="lazy"
+          decoding="async"
+          fetchPriority="low"
           width={512}
           height={512}
           className="mx-auto w-40"
