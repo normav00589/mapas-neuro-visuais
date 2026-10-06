@@ -17,11 +17,11 @@ import mapaBuspirona from "@/assets/buspirona_mapa_visual_da_ansiedade.webp";
 import mapaEscitalopram from "@/assets/escitalopram_mapa_visual_da_serotonina.webp";
 import mapaFluoxetina from "@/assets/fluoxetina_mapa_visual_da_sinapse.webp";
 import mapaCitalopram from "@/assets/mapa_neon_do_citalopram_e_serotonina.webp";
-import mapaBupropiona from "@/assets/mapa_visual_da_bupropiona_nos_neurônios.webp";
+import mapaBupropiona from "@/assets/mapa_visual_da_bupropiona_nos_neuronios.webp";
 import mapaCarbamazepina from "@/assets/mapa_visual_da_carbamazepina.webp";
 import mapaDopamina from "@/assets/mapa_visual_da_dopamina.webp";
 import mapaClonazepam from "@/assets/mapa_visual_do_clonazepam.webp";
-import mapaBloqueioAlfa1 from "@/assets/bloqueio_alfa_1_e_hipotensão_ortostática.webp";
+import mapaBloqueioAlfa1 from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica.webp";
 import mapaBloqueioD2 from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.webp";
 import depoimentoJoaoPedro from "@/assets/depoimento-joao-pedro.webp";
 import depoimentoBianca from "@/assets/depoimento-bianca.webp";
@@ -252,7 +252,6 @@ function Marquee({ imgs, reverse = false }: { imgs: string[]; reverse?: boolean 
             alt="Exemplo de mapa visual de psicofarmacologia"
             loading="lazy"
             decoding="async"
-            fetchPriority="low"
             width={768}
             height={1024}
             className="h-56 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
