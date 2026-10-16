@@ -421,6 +421,26 @@ function Index() {
   const [open, setOpen] = useState<number | null>(0);
   const [showBasicOffer, setShowBasicOffer] = useState(false);
 
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    // Keep offscreen animations from repainting the rest of the sales page.
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        (entry.target as HTMLElement).style.animationPlayState = entry.isIntersecting
+          ? "running"
+          : "paused";
+      }
+    }, { rootMargin: "100px" });
+    const animatedElements = document.querySelectorAll<HTMLElement>(".marquee-track, .btn-cta");
+    animatedElements.forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      animatedElements.forEach((element) => element.style.removeProperty("animation-play-state"));
+    };
+  }, []);
+
   return (
     <>
       <UrgencyBanner />
