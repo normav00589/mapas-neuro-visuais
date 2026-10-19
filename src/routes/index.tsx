@@ -453,7 +453,7 @@ function Index() {
           PSICOFARMACOLOGIA VISUAL
         </p>
         <h1 className="mt-3 text-[2rem] leading-[1.08] font-bold uppercase">
-          60 Mapas Visuais de Psicofármacos{" "}
+          Mais de 60 Mapas Visuais de Psicofármacos{" "}
           <span className="text-gradient">para entender o que os remédios fazem no cérebro</span>
         </h1>
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[image:var(--gradient-neon)]" />
