@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type MouseEvent, useEffect, useState } from "react";
 
-import produtoPrincipalMockup from "@/assets/psicofarmacos-por-dentro-ciencia-visual.webp";
+import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
 import mapa01 from "@/assets/mapa-01.jpg";
 import mapa02 from "@/assets/mapa-02.jpg";
 import mapa03 from "@/assets/mapa-03.jpg";
@@ -459,7 +459,7 @@ function Index() {
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[image:var(--gradient-neon)]" />
         <img
           src={heroProduto}
-          alt="Mockup do material Psicofármacos por Dentro em tablet e cartões impressos"
+          alt="Material digital Psicofármacos por Dentro no tablet, celular, folhas A4 e cards"
           width={1024}
           height={1024}
           fetchPriority="high"
