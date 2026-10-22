@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { type MouseEvent, useEffect, useState } from "react";
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
+import produtoPrincipalAvif from "@/assets/mockup-psicofarmacos-3d-multiformato.avif";
 import mapa01 from "@/assets/mapa-01.jpg";
 import mapa02 from "@/assets/mapa-02.jpg";
 import mapa03 from "@/assets/mapa-03.jpg";
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "preload", as: "image", href: heroProduto, fetchPriority: "high" }],
+    links: [{ rel: "preload", as: "image", type: "image/avif", href: produtoPrincipalAvif, fetchPriority: "high" }],
   }),
   component: Index,
 });
@@ -457,14 +458,18 @@ function Index() {
           <span className="text-gradient">para entender o que os remédios fazem no cérebro</span>
         </h1>
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[image:var(--gradient-neon)]" />
+        <picture className="contents">
+        <source srcSet={produtoPrincipalAvif} type="image/avif" />
         <img
           src={heroProduto}
           alt="Material digital Psicofármacos por Dentro no tablet, celular, folhas A4 e cards"
           width={1024}
           height={1024}
           fetchPriority="high"
+          decoding="async"
           className="mx-auto mt-4 w-full max-w-sm"
         />
+        </picture>
         <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
           Em vez de páginas de texto, cada medicamento vira um caminho visual:{" "}
           <span className="text-foreground">
@@ -614,6 +619,8 @@ function Index() {
           <span className="inline-block rounded-full border border-primary px-3 py-1 text-[0.65rem] font-semibold tracking-[0.2em] text-primary">
             ACESSO IMEDIATO
           </span>
+          <picture className="contents">
+          <source srcSet={produtoPrincipalAvif} type="image/avif" />
           <img
             src={heroProduto}
             alt="Tudo que você recebe no Psicofármacos por Dentro"
@@ -624,6 +631,7 @@ function Index() {
             height={1024}
             className="mx-auto mt-3 w-64"
           />
+          </picture>
           <h2 className="text-center text-xl font-bold uppercase">
             Tudo o que você vai <span className="text-gradient">receber</span>
           </h2>
@@ -734,6 +742,8 @@ function Index() {
           <p className="mt-2 text-sm text-muted-foreground">
             Para quem quer entender, comparar e revisar tudo com o pacote inteiro.
           </p>
+          <picture className="contents">
+          <source srcSet={produtoPrincipalAvif} type="image/avif" />
           <img
             src={heroProduto}
             alt="Plano completo do Psicofármacos por Dentro"
@@ -744,6 +754,7 @@ function Index() {
             height={1024}
             className="mx-auto my-3 w-52"
           />
+          </picture>
           <ul className="space-y-2">
             {itensPrincipais.map((i) => (
               <li key={i} className="flex gap-2 text-sm">

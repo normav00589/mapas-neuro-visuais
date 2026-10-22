@@ -200,6 +200,7 @@
   color: oklch(0.15 0.04 259);
   box-shadow: var(--shadow-neon);
   animation: pulse-glow 2.4s ease-out infinite;
+  animation-play-state: paused;
 
   &:active {
     transform: scale(0.98);
@@ -218,6 +219,7 @@
   width: max-content;
   gap: 0.75rem;
   animation: var(--animate-marquee);
+  animation-play-state: paused;
 }
 
 @utility urgency-banner {

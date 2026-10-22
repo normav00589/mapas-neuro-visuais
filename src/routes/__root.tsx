@@ -10,6 +10,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import displayFont from "../assets/fonts/oswald-latin.woff2?url";
+import bodyFont from "../assets/fonts/ibm-plex-sans-latin.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 const CASHFLOW_SCRIPT_SRC =
@@ -93,6 +95,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://cashflow.mentoriaprocesso.com" },
       { rel: "dns-prefetch", href: "https://cashflow.mentoriaprocesso.com" },
+      { rel: "preconnect", href: "https://connect.facebook.net" },
+      { rel: "preload", as: "font", type: "font/woff2", href: displayFont, crossOrigin: "anonymous" },
+      { rel: "preload", as: "font", type: "font/woff2", href: bodyFont, crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -112,6 +117,16 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Register visits independently of the app's hydration time. */}
+        <script
+          src={CASHFLOW_SCRIPT_SRC}
+          async
+          data-offer={CASHFLOW_OFFER_ID}
+          data-nowprocket=""
+          data-no-minify="1"
+          data-no-optimize="1"
+          data-cfasync="false"
+        />
       </head>
       <body>
         {children}
@@ -128,25 +143,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <CashflowTracker />
     </QueryClientProvider>
   );
-}
-
-function CashflowTracker() {
-  useEffect(() => {
-    if (document.querySelector(`script[src="${CASHFLOW_SCRIPT_SRC}"]`)) return;
-
-    const script = document.createElement("script");
-    script.src = CASHFLOW_SCRIPT_SRC;
-    script.async = true;
-    script.setAttribute("data-offer", CASHFLOW_OFFER_ID);
-    script.setAttribute("data-nowprocket", "");
-    script.setAttribute("data-no-minify", "1");
-    script.setAttribute("data-no-optimize", "1");
-    script.setAttribute("data-cfasync", "false");
-    document.body.appendChild(script);
-  }, []);
-
-  return null;
 }
