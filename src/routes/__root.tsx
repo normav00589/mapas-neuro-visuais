@@ -13,10 +13,7 @@ import appCss from "../styles.css?url";
 import displayFont from "../assets/fonts/oswald-latin.woff2?url";
 import bodyFont from "../assets/fonts/ibm-plex-sans-latin.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-
-const CASHFLOW_SCRIPT_SRC =
-  "https://cashflow.mentoriaprocesso.com/t/p.js?w=5c96780b-49d3-4d2e-822c-fa4209c665dc&o=84566c6d-266e-4198-a5f2-038e4c41cd3d";
-const CASHFLOW_OFFER_ID = "84566c6d-266e-4198-a5f2-038e4c41cd3d";
+import { META_PIXEL_ID } from "../lib/meta-config";
 
 function NotFoundComponent() {
   return (
@@ -93,8 +90,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      { rel: "preconnect", href: "https://cashflow.mentoriaprocesso.com" },
-      { rel: "dns-prefetch", href: "https://cashflow.mentoriaprocesso.com" },
       { rel: "preconnect", href: "https://connect.facebook.net" },
       { rel: "preload", as: "font", type: "font/woff2", href: displayFont, crossOrigin: "anonymous" },
       { rel: "preload", as: "font", type: "font/woff2", href: bodyFont, crossOrigin: "anonymous" },
@@ -119,13 +114,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         {/* Register visits independently of the app's hydration time. */}
         <script
-          src={CASHFLOW_SCRIPT_SRC}
+          src="/meta-tracker.v1.js"
           async
-          data-offer={CASHFLOW_OFFER_ID}
-          data-nowprocket=""
-          data-no-minify="1"
-          data-no-optimize="1"
-          data-cfasync="false"
+          data-pixel-id={META_PIXEL_ID}
         />
       </head>
       <body>

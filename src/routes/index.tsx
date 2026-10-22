@@ -67,6 +67,9 @@ const MARKETING_PARAMS = [
   "utm_content",
   "utm_term",
   "utm_id",
+  "campaign_id",
+  "adset_id",
+  "ad_id",
   "fbclid",
   "gclid",
   "ttclid",
@@ -133,7 +136,7 @@ function addMarketingParamsToHref(href: string) {
     }
   }
 
-  return url.toString();
+  return window.psicoMeta?.checkoutUrl(url.toString()) ?? url.toString();
 }
 
 function BasicPlanDownsellPopup({
