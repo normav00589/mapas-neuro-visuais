@@ -9,7 +9,7 @@ Pixel ID: `1120246797191706`. The Cashflow loader has been removed.
 | PageView | Landing page Pixel + CAPI | One per document load |
 | ViewContent | Landing page Pixel + CAPI | Product content in the DOM |
 | CheckoutClick (custom) | Landing page Pixel + CAPI | Actual outgoing checkout navigation, after React has had a chance to cancel the click |
-| InitiateCheckout | Zuptos | Must be enabled in Zuptos; never synthesized from a landing-page click |
+| InitiateCheckout | Zuptos | Enabled in Zuptos; actual checkout mount, never synthesized from a landing-page click |
 | AddPaymentInfo | Zuptos | Checkout payment step |
 | Purchase | Existing Zuptos integration | Confirmed purchase; not accepted by the landing-page API |
 
@@ -32,7 +32,9 @@ Opening the Basic-plan offer is not an outgoing checkout navigation. Its subsequ
 
 ## Checkout verification
 
-The public Zuptos checkout code supports `InitiateCheckout`, advanced matching, `AddPaymentInfo` and browser/server event IDs. A controlled Basic-checkout test showed the expected Pixel being initialized, but no `trackSingle` IC event. Account-level event flags must be inspected in the authenticated Zuptos dashboard. Do not claim that native IC is enabled merely because the platform supports it.
+On 2026-10-22 the authenticated Zuptos dashboard showed API mode and Purchase enabled, but InitiateCheckout and AddPaymentInfo disabled. Both were enabled and saved (confirmation: "Pixel atualizado"). Purchase, the existing token and Pixel ID were preserved; AddToCart remains disabled. Reopening the settings confirmed the saved flags.
+
+All three checkout URLs (Basic, Pro and promotional Pro) subsequently queued native InitiateCheckout with the expected Pixel ID and a browser eventID. The platform code uses the same ID for browser/server deduplication. This checkout test confirms browser emission, not Meta acknowledgement of Zuptos server events. Payment and Purchase were not simulated.
 
 The owner confirmed that Purchase with EMQ 8.7 is already sent directly by Zuptos. Preserve that integration. The IC score of 6.1 may reflect the previous Cashflow click-based event; it must not be improved by fabricating customer identifiers or counting more clicks as IC.
 
@@ -42,4 +44,4 @@ The owner confirmed that Purchase with EMQ 8.7 is already sent directly by Zupto
 
 Browser checks cover mobile/desktop, matching Pixel/CAPI IDs, Basic-popup behavior, UTM propagation, repeat loader execution, blocked app JavaScript, the UUID compatibility fallback and transient retries. The 12 sections retained identical text and geometry in the visual comparison.
 
-Test submissions are intercepted locally. Live verification must separately check Meta's `events_received` response; initialization or a queued event is not proof of Meta receipt. Do not generate fake Purchase events for QA.
+Local behavioral test submissions are intercepted. A separate real mobile QA visit to production confirmed HTTP 200 with `eventsReceived: 1` for each PageView and ViewContent through the live API. This proves Meta acceptance, not ad attribution or a future EMQ score. The production page had one first-party tracker and no Cashflow script. No fake Purchase events were generated.
