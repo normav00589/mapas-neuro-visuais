@@ -24,12 +24,7 @@ import mapaDopamina from "@/assets/mapa_visual_da_dopamina.webp";
 import mapaClonazepam from "@/assets/mapa_visual_do_clonazepam.webp";
 import mapaBloqueioAlfa1 from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica.webp";
 import mapaBloqueioD2 from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.webp";
-import depoimentoJoaoPedro from "@/assets/depoimento-joao-pedro.webp";
-import depoimentoBianca from "@/assets/depoimento-bianca.webp";
-import depoimentoAline from "@/assets/depoimento-aline.webp";
-import depoimentoMariana from "@/assets/depoimento-mariana.webp";
-import depoimentoJulia from "@/assets/depoimento-julia.webp";
-import depoimentoBruno from "@/assets/depoimento-bruno.webp";
+import { Testimonials } from "@/components/Testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -555,50 +550,7 @@ function Index() {
       </section>
 
       {/* DOBRA 5 — DEPOIMENTOS */}
-      <section className="mt-14">
-        <h2 className="text-center text-2xl font-bold uppercase">
-          Veja quem comprou e o que está <span className="text-gradient">achando</span>
-        </h2>
-        <p className="mt-2 text-center text-sm text-muted-foreground">
-          Depoimentos reais de quem já está estudando com o material
-        </p>
-        <div className="mt-5 space-y-3">
-          <div className="relative -mx-4 overflow-hidden py-1">
-            <div className="marquee-track">
-              {[depoimentoJoaoPedro, depoimentoBianca, depoimentoAline, depoimentoJoaoPedro, depoimentoBianca, depoimentoAline].map((src, i) => (
-                <img
-                  key={i}
-                  src={src}
-                  alt="Depoimento de aluno do Psicofármacos por Dentro"
-                  loading="lazy"
-                  decoding="async"
-                  fetchPriority="low"
-                  width={471}
-                  height={836}
-                  className="h-80 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
-                />
-              ))}
-            </div>
-          </div>
-          <div className="relative -mx-4 overflow-hidden py-1">
-            <div className="marquee-track" style={{ animationDirection: "reverse" }}>
-              {[depoimentoMariana, depoimentoJulia, depoimentoBruno, depoimentoMariana, depoimentoJulia, depoimentoBruno].map((src, i) => (
-                <img
-                  key={i}
-                  src={src}
-                  alt="Depoimento de aluno do Psicofármacos por Dentro"
-                  loading="lazy"
-                  decoding="async"
-                  fetchPriority="low"
-                  width={471}
-                  height={836}
-                  className="h-80 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <Testimonials />
 
       {/* DOBRA 6 — IDEAL PARA VOCÊ */}
       <section className="mt-14">
