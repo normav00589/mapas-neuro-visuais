@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type MouseEvent, useEffect, useState } from "react";
+import { BookOpenCheck, Stethoscope, BrainCircuit, Timer, BookMarked, MessagesSquare } from "lucide-react";
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
 import produtoPrincipalAvif from "@/assets/mockup-psicofarmacos-3d-multiformato.avif";
@@ -354,13 +355,13 @@ const beneficios = [
 ];
 
 const idealPara = [
-  ["📚", "Passar em provas", "Revisar farmacologia sem reler capítulos inteiros"],
-  ["🩺", "Segurança no estágio", "Saber o que cada classe faz quando perguntarem"],
-  ["🧩", "Organizar a cabeça", "Colocar nomes, classes e receptores no lugar certo"],
-  ["⏱️", "Ganhar tempo", "Estudar em blocos curtos, com material direto ao ponto"],
-  ["🔁", "Revisar sempre", "Ter uma referência para consultar o ano inteiro"],
-  ["💬", "Explicar melhor", "Falar de mecanismo com clareza e sem enrolação"],
-];
+  { icon: BookOpenCheck, tone: "cyan", title: "Passar em provas", description: "Revisar farmacologia sem reler capítulos inteiros" },
+  { icon: Stethoscope, tone: "pink", title: "Segurança no estágio", description: "Saber o que cada classe faz quando perguntarem" },
+  { icon: BrainCircuit, tone: "violet", title: "Organizar a cabeça", description: "Colocar nomes, classes e receptores no lugar certo" },
+  { icon: Timer, tone: "amber", title: "Ganhar tempo", description: "Estudar em blocos curtos, com material direto ao ponto" },
+  { icon: BookMarked, tone: "green", title: "Revisar sempre", description: "Ter uma referência para consultar o ano inteiro" },
+  { icon: MessagesSquare, tone: "blue", title: "Explicar melhor", description: "Falar de mecanismo com clareza e sem enrolação" },
+] as const;
 
 const confirmacao = [
   ["✅", "Fundamentos essenciais"],
@@ -553,17 +554,21 @@ function Index() {
       <Testimonials />
 
       {/* DOBRA 6 — IDEAL PARA VOCÊ */}
-      <section className="mt-14">
-        <h2 className="text-center text-2xl font-bold uppercase">
+      <section className="mt-14" aria-labelledby="benefits-heading">
+        <h2 id="benefits-heading" className="text-center text-2xl font-bold uppercase">
           Ideal para você que <span className="text-gradient">deseja</span>
         </h2>
         <div className="mt-5 grid grid-cols-2 gap-3">
-          {idealPara.map(([e, t, d]) => (
-            <div key={t} className="surface-card">
-              <span className="text-2xl">{e}</span>
-              <h3 className="mt-2 text-sm font-semibold">{t}</h3>
-              <p className="mt-1 text-xs text-muted-foreground">{d}</p>
-            </div>
+          {idealPara.map(({ icon: Icon, tone, title, description }) => (
+            <article key={title} className={`benefit-card benefit-${tone}`}>
+              <div className="benefit-visual" aria-hidden="true">
+                <Icon size={44} strokeWidth={1.6} />
+              </div>
+              <div className="benefit-copy">
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </article>
           ))}
         </div>
       </section>

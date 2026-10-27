@@ -238,6 +238,26 @@
 }
 
 .testimonial-track { gap: 0; animation-duration: 72s; }
+.benefit-cyan { --benefit-color: #35d9ed; }
+.benefit-pink { --benefit-color: #ef80c6; }
+.benefit-violet { --benefit-color: #b69bfa; }
+.benefit-amber { --benefit-color: #f4c66a; }
+.benefit-green { --benefit-color: #67ddba; }
+.benefit-blue { --benefit-color: #83baff; }
+.benefit-card {
+  min-width: 0; overflow: hidden; border-radius: 8px;
+  border: 1px solid color-mix(in oklab, var(--benefit-color) 27%, var(--border));
+  background: var(--card);
+}
+.benefit-visual {
+  height: 86px; display: flex; align-items: center; justify-content: center;
+  color: var(--benefit-color);
+  background: color-mix(in oklab, var(--benefit-color) 9%, var(--card));
+  border-bottom: 1px solid color-mix(in oklab, var(--benefit-color) 16%, transparent);
+}
+.benefit-copy { padding: 14px 13px 17px; }
+.benefit-copy h3 { font-size: 17px; line-height: 1.25; font-weight: 600; color: var(--foreground); }
+.benefit-copy p { margin-top: 7px; font-size: 13px; line-height: 1.5; color: var(--muted-foreground); overflow-wrap: anywhere; }
 .testimonial-group { display: flex; gap: 12px; padding-right: 12px; flex-shrink: 0; }
 .testimonial-card {
   display: block; width: 216px; height: 384px; flex-shrink: 0; padding: 0;
