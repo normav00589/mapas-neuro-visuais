@@ -26,6 +26,7 @@ import mapaClonazepam from "@/assets/mapa_visual_do_clonazepam.webp";
 import mapaBloqueioAlfa1 from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica.webp";
 import mapaBloqueioD2 from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.webp";
 import { Testimonials } from "@/components/Testimonials";
+import { StudyComparison } from "@/components/StudyComparison";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -529,21 +530,20 @@ function Index() {
       </section>
 
       {/* DOBRA 4 — DOR */}
-      <section className="mt-14">
+      <section className="mt-14" aria-labelledby="study-format-heading">
         <div className="rounded-2xl bg-[image:var(--gradient-neon)] px-4 py-3 text-center">
           <p className="font-display text-lg font-bold uppercase text-[oklch(0.15_0.04_259)]">
             Você estuda, estuda… e continua misturando tudo
           </p>
         </div>
-        <div className="surface-card mt-4 text-center shadow-[var(--shadow-neural)]">
-          <h3 className="text-xl font-bold uppercase">
+        <div className="mt-5 text-center">
+          <h3 id="study-format-heading" className="text-xl font-bold uppercase">
             O problema não é você. É o <span className="text-gradient">formato</span>.
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Texto corrido e tabela cinza deixam tudo abstrato: você lê fluoxetina, sertralina,
-            venlafaxina e bupropiona e, no dia seguinte, nada fica. Quando o mecanismo vira imagem,
-            o cérebro guarda por associação — e a dúvida some em segundos de consulta.
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Fluoxetina: o mesmo mecanismo em dois formatos.
           </p>
+          <StudyComparison />
           <div className="mt-5">
             <Cta label="QUERO PARAR DE CONFUNDIR" />
           </div>
