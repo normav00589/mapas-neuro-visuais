@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { BookOpenCheck, Stethoscope, BrainCircuit, Timer, BookMarked, MessagesSquare } from "lucide-react";
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
@@ -239,9 +239,19 @@ function BasicPlanDownsellPopup({
 }
 
 function Marquee({ imgs, reverse = false }: { imgs: string[]; reverse?: boolean }) {
+  const container = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) { setReady(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setReady(true); observer.disconnect(); }
+    }, { rootMargin: "100px" });
+    if (container.current) observer.observe(container.current);
+    return () => observer.disconnect();
+  }, []);
   const list = [...imgs, ...imgs];
   return (
-    <div className="relative -mx-4 overflow-hidden py-1">
+    <div ref={container} className="relative -mx-4 overflow-hidden py-1">
       <div
         className="marquee-track"
         style={reverse ? { animationDirection: "reverse" } : undefined}
@@ -249,12 +259,12 @@ function Marquee({ imgs, reverse = false }: { imgs: string[]; reverse?: boolean 
         {list.map((src, i) => (
           <img
             key={i}
-            src={src}
+            src={ready ? src : undefined}
             alt="Exemplo de mapa visual de psicofarmacologia"
             loading="lazy"
             decoding="async"
-            width={768}
-            height={1024}
+            width={475}
+            height={672}
             className="h-56 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
           />
         ))}
