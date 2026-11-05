@@ -4,6 +4,8 @@ import { BookOpenCheck, Stethoscope, BrainCircuit, Timer, BookMarked, MessagesSq
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
 import produtoPrincipalAvif from "@/assets/mockup-psicofarmacos-3d-multiformato.avif";
+import heroMockupAvif from "@/assets/mockup-psicofarmacos-bundle-aprovado-20261104.avif";
+import heroMockupWebp from "@/assets/mockup-psicofarmacos-bundle-aprovado-20261104.webp";
 import mapa01 from "@/assets/mapa-01.jpg";
 import mapa02 from "@/assets/mapa-02.jpg";
 import mapa03 from "@/assets/mapa-03.jpg";
@@ -46,7 +48,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "preload", as: "image", type: "image/avif", href: produtoPrincipalAvif, fetchPriority: "high" }],
+    links: [{ rel: "preload", as: "image", type: "image/avif", href: heroMockupAvif, fetchPriority: "high" }],
   }),
   component: Index,
 });
@@ -469,12 +471,13 @@ function Index() {
         </h1>
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[image:var(--gradient-neon)]" />
         <picture className="contents">
-        <source srcSet={produtoPrincipalAvif} type="image/avif" />
+        <source srcSet={heroMockupAvif} type="image/avif" />
         <img
-          src={heroProduto}
-          alt="Material digital Psicofármacos por Dentro no tablet, celular, folhas A4 e cards"
-          width={1024}
-          height={1024}
+          src={heroMockupWebp}
+          alt="Mockup do material digital Psicofármacos por Dentro com celular, quatro bônus e mapas visuais"
+          width={768}
+          height={768}
+          loading="eager"
           fetchPriority="high"
           decoding="async"
           className="mx-auto mt-4 w-full max-w-sm"
