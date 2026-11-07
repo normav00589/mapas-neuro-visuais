@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { BookOpenCheck, Stethoscope, BrainCircuit, Timer, BookMarked, MessagesSquare } from "lucide-react";
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
@@ -27,6 +27,16 @@ import mapaDopamina from "@/assets/mapa_visual_da_dopamina.webp";
 import mapaClonazepam from "@/assets/mapa_visual_do_clonazepam.webp";
 import mapaBloqueioAlfa1 from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica.webp";
 import mapaBloqueioD2 from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.webp";
+import mapaBuspironaAvif from "@/assets/buspirona_mapa_visual_da_ansiedade.avif";
+import mapaEscitalopramAvif from "@/assets/escitalopram_mapa_visual_da_serotonina.avif";
+import mapaFluoxetinaAvif from "@/assets/fluoxetina_mapa_visual_da_sinapse.avif";
+import mapaCitalopramAvif from "@/assets/mapa_neon_do_citalopram_e_serotonina.avif";
+import mapaBupropionaAvif from "@/assets/mapa_visual_da_bupropiona_nos_neuronios.avif";
+import mapaCarbamazepinaAvif from "@/assets/mapa_visual_da_carbamazepina.avif";
+import mapaDopaminaAvif from "@/assets/mapa_visual_da_dopamina.avif";
+import mapaClonazepamAvif from "@/assets/mapa_visual_do_clonazepam.avif";
+import mapaBloqueioAlfa1Avif from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica.avif";
+import mapaBloqueioD2Avif from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.avif";
 import { Testimonials } from "@/components/Testimonials";
 import { StudyComparison } from "@/components/StudyComparison";
 
@@ -240,35 +250,28 @@ function BasicPlanDownsellPopup({
   );
 }
 
-function Marquee({ imgs, reverse = false }: { imgs: string[]; reverse?: boolean }) {
-  const container = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) { setReady(true); return; }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setReady(true); observer.disconnect(); }
-    }, { rootMargin: "100px" });
-    if (container.current) observer.observe(container.current);
-    return () => observer.disconnect();
-  }, []);
+function Marquee({ imgs, reverse = false }: { imgs: [avif: string, webp: string][]; reverse?: boolean }) {
   const list = [...imgs, ...imgs];
   return (
-    <div ref={container} className="relative -mx-4 overflow-hidden py-1">
+    <div className="relative -mx-4 overflow-hidden py-1">
       <div
         className="marquee-track"
         style={reverse ? { animationDirection: "reverse" } : undefined}
       >
-        {list.map((src, i) => (
-          <img
-            key={i}
-            src={ready ? src : undefined}
-            alt="Exemplo de mapa visual de psicofarmacologia"
-            loading="lazy"
-            decoding="async"
-            width={475}
-            height={672}
-            className="h-56 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
-          />
+        {list.map(([avif, webp], i) => (
+          <picture className="contents" key={i}>
+            <source type="image/avif" srcSet={avif} />
+            <img
+              src={webp}
+              alt="Exemplo de mapa visual de psicofarmacologia"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              width={475}
+              height={672}
+              className="h-56 w-auto shrink-0 rounded-xl border border-border object-cover shadow-lg"
+            />
+          </picture>
         ))}
       </div>
     </div>
@@ -504,8 +507,20 @@ function Index() {
           O que você vai <span className="text-gradient">encontrar</span>
         </h2>
         <div className="mt-5 space-y-3">
-          <Marquee imgs={[mapaBuspirona, mapaEscitalopram, mapaFluoxetina, mapaCitalopram, mapaBupropiona]} />
-          <Marquee imgs={[mapaCarbamazepina, mapaDopamina, mapaClonazepam, mapaBloqueioAlfa1, mapaBloqueioD2]} reverse />
+          <Marquee imgs={[
+            [mapaBuspironaAvif, mapaBuspirona],
+            [mapaEscitalopramAvif, mapaEscitalopram],
+            [mapaFluoxetinaAvif, mapaFluoxetina],
+            [mapaCitalopramAvif, mapaCitalopram],
+            [mapaBupropionaAvif, mapaBupropiona],
+          ]} />
+          <Marquee imgs={[
+            [mapaCarbamazepinaAvif, mapaCarbamazepina],
+            [mapaDopaminaAvif, mapaDopamina],
+            [mapaClonazepamAvif, mapaClonazepam],
+            [mapaBloqueioAlfa1Avif, mapaBloqueioAlfa1],
+            [mapaBloqueioD2Avif, mapaBloqueioD2],
+          ]} reverse />
         </div>
         <p className="mt-5 text-center text-sm text-muted-foreground">
           Os 60 mapas cobrem do básico ao que mais cai em prova e mais confunde na prática:
