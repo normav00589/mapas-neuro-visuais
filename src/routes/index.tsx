@@ -6,6 +6,8 @@ import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformat
 import produtoPrincipalAvif from "@/assets/mockup-psicofarmacos-3d-multiformato.avif";
 import heroMockupAvif from "@/assets/mockup-psicofarmacos-bundle-aprovado-20261104.avif";
 import heroMockupWebp from "@/assets/mockup-psicofarmacos-bundle-aprovado-20261104.webp";
+import heroMockupMobileAvif from "@/assets/mockup-psicofarmacos-bundle-mobile-640.avif";
+import heroMockupMobileWebp from "@/assets/mockup-psicofarmacos-bundle-mobile-640.webp";
 import mapa01 from "@/assets/mapa-01.jpg";
 import mapa02 from "@/assets/mapa-02.jpg";
 import mapa03 from "@/assets/mapa-03.jpg";
@@ -40,6 +42,8 @@ import mapaBloqueioD2Avif from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.a
 import { Testimonials } from "@/components/Testimonials";
 import { StudyComparison } from "@/components/StudyComparison";
 
+const mobileHeroMedia = "(max-width: 39.999rem)";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -58,7 +62,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "preload", as: "image", type: "image/avif", href: heroMockupAvif, fetchPriority: "high" }],
+    links: [
+      { rel: "preload", as: "image", type: "image/avif", href: heroMockupMobileAvif, media: mobileHeroMedia, fetchPriority: "high" },
+      { rel: "preload", as: "image", type: "image/avif", href: heroMockupAvif, media: "(min-width: 40rem)", fetchPriority: "high" },
+    ],
   }),
   component: Index,
 });
@@ -474,7 +481,9 @@ function Index() {
         </h1>
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[image:var(--gradient-neon)]" />
         <picture className="contents">
+        <source media={mobileHeroMedia} srcSet={heroMockupMobileAvif} type="image/avif" />
         <source srcSet={heroMockupAvif} type="image/avif" />
+        <source media={mobileHeroMedia} srcSet={heroMockupMobileWebp} type="image/webp" />
         <img
           src={heroMockupWebp}
           alt="Mockup do material digital Psicofármacos por Dentro com celular, quatro bônus e mapas visuais"
@@ -483,7 +492,7 @@ function Index() {
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          className="mx-auto mt-4 w-full max-w-sm"
+          className="mx-auto mt-4 w-full max-w-[320px] sm:max-w-sm"
         />
         </picture>
         <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
