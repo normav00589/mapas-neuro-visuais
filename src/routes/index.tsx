@@ -358,23 +358,9 @@ function SocialProofToast() {
 }
 
 const temas = [
-  ["Receptores", "Como o remédio encaixa e o que acontece depois"],
-  ["Agonismo × Antagonismo", "A diferença que muda todo o efeito"],
-  ["Recaptação", "Por que bloquear o transportador aumenta o neurotransmissor"],
-  ["Antidepressivos", "ISRS, IRSN, tricíclicos, IMAO e atípicos lado a lado"],
-  ["Ansiolíticos e hipnóticos", "Benzodiazepínicos e o sistema GABAérgico"],
-  ["Antipsicóticos", "Alvos principais e diferenças entre moléculas"],
-  ["Estabilizadores do humor", "Lítio e os mecanismos que você sempre esquece"],
-  ["Psicoestimulantes", "Dopamina e noradrenalina na prática visual"],
-];
-
-const beneficios = [
-  ["🧠", "Entende de verdade", "Você vê a lógica em vez de decorar frases soltas"],
-  ["⚡", "Consulta em segundos", "Abre o mapa, bate o olho e resolve a dúvida"],
-  ["🔍", "Para de confundir", "Painéis “Não Confunda” separam o que parece igual"],
-  ["📱", "Estuda em qualquer lugar", "Digital e também imprimível para o caderno"],
-  ["🎯", "Revisão mais rápida", "Mecanismo, classe e alvo em uma só página"],
-  ["💡", "Memória visual", "Imagem gruda muito mais que parágrafo"],
+  ["Veja o mecanismo", "Do medicamento ao alvo, ao receptor e ao efeito, em um caminho visual."],
+  ["Compare as diferenças", "Classes e moléculas lado a lado, com painéis “Não Confunda”."],
+  ["Leve para a sua rotina", "Consulte no celular ou tablet e imprima para estudar no papel."],
 ];
 
 const idealPara = [
@@ -385,15 +371,6 @@ const idealPara = [
   { icon: BookMarked, tone: "green", title: "Revisar sempre", description: "Ter uma referência para consultar o ano inteiro" },
   { icon: MessagesSquare, tone: "blue", title: "Explicar melhor", description: "Falar de mecanismo com clareza e sem enrolação" },
 ] as const;
-
-const confirmacao = [
-  ["✅", "Fundamentos essenciais"],
-  ["✅", "Antidepressivos"],
-  ["✅", "Ansiolíticos e hipnóticos"],
-  ["✅", "Antipsicóticos"],
-  ["✅", "Estabilizadores do humor"],
-  ["✅", "Psicoestimulantes"],
-];
 
 const bonusList = [
   [bonus01Mockup, "Guia Rápido de Neurotransmissores", "Serotonina, dopamina, noradrenalina, GABA e glutamato em consulta visual.", "R$ 37,00"],
@@ -414,11 +391,13 @@ const itensPrincipais = [
   "Acesso ao material principal em formato digital",
 ];
 
-const bonusBullets = [
-  "Guia Visual dos Neurotransmissores",
-  "Painéis de Comparação Rápida",
-  "Revisão Expressa de Psicofarmacologia",
+const itensPlano = [
+  "60 mapas visuais: todo o conteúdo principal apresentado acima",
+  "Painéis “Não Confunda” para comparar mecanismos e classes",
+  "Material digital para celular, tablet e computador, também imprimível",
 ];
+
+const bonusBullets = bonusList.map(([, titulo]) => titulo);
 
 const passos = [
   ["Clique no botão", ["Escolha o plano ideal", "Vá para o checkout seguro"]],
@@ -435,7 +414,7 @@ const faq = [
   ["Em quanto tempo recebo o acesso?", "Na hora. Assim que o pagamento é confirmado, o link chega no seu e-mail."],
   ["Funciona no celular?", "Sim, foi pensado para leitura no celular, e também abre normalmente em tablet e computador."],
   ["Serve pra qual curso?", "Psicologia, Medicina, Farmácia, Enfermagem e demais áreas da saúde, além de profissionais que revisam psicofarmacologia."],
-  ["Qual a diferença entre os planos?", "O Plano Básico traz os 60 mapas. O Plano Completo traz os 60 mapas mais os bônus: Guia dos Neurotransmissores, Painéis de Comparação Rápida e Revisão Expressa."],
+  ["Qual a diferença entre os planos?", `Os dois planos incluem os mesmos 60 mapas visuais e os painéis “Não Confunda”. O Plano Completo acrescenta os 4 bônus: ${bonusBullets.slice(0, -1).join("; ")} e ${bonusBullets.at(-1)}. O Plano Básico não inclui esses bônus.`],
   ["O material ensina a prescrever ou ajustar medicação?", "Não. O conteúdo é educacional, voltado ao estudo e à consulta, e não orienta prescrição, escolha, início, suspensão ou ajuste individual de medicamentos."],
   ["E se eu não gostar?", "Você tem 30 dias de garantia. É só pedir o reembolso dentro do prazo e devolvemos o valor, sem burocracia."],
 ];
@@ -532,7 +511,7 @@ function Index() {
           ]} reverse />
         </div>
         <p className="mt-5 text-center text-sm text-muted-foreground">
-          Os 60 mapas cobrem do básico ao que mais cai em prova e mais confunde na prática:
+          Veja como o conteúdo se transforma em uma consulta visual:
         </p>
         <div className="mt-5 grid grid-cols-1 gap-3">
           {temas.map(([t, d]) => (
@@ -547,22 +526,6 @@ function Index() {
         </div>
         <div className="mt-6">
           <Cta label="QUERO ESTUDAR ASSIM" />
-        </div>
-      </section>
-
-      {/* DOBRA 3 — POR QUE É VALIOSO */}
-      <section className="mt-14">
-        <h2 className="text-center text-2xl font-bold uppercase">
-          Por que isso <span className="text-gradient">vale tanto</span>
-        </h2>
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          {beneficios.map(([e, t, d]) => (
-            <div key={t} className="surface-card">
-              <span className="text-2xl">{e}</span>
-              <h3 className="mt-2 text-sm font-semibold">{t}</h3>
-              <p className="mt-1 text-xs text-muted-foreground">{d}</p>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -582,7 +545,7 @@ function Index() {
           </p>
           <StudyComparison />
           <div className="mt-5">
-            <Cta label="QUERO PARAR DE CONFUNDIR" />
+            <Cta label="QUERO ESTUDAR COM OS MAPAS" />
           </div>
         </div>
       </section>
@@ -640,13 +603,47 @@ function Index() {
               </li>
             ))}
           </ul>
-          <div className="mt-5 grid grid-cols-2 gap-2 border-t border-border pt-4">
-            {confirmacao.map(([e, t]) => (
-              <p key={t} className="text-xs text-muted-foreground">
-                {e} {t}
-              </p>
-            ))}
-          </div>
+        </div>
+      </section>
+
+      <section className="mt-8" aria-labelledby="references-heading">
+        <div className="surface-card">
+          <h2 id="references-heading" className="text-lg font-bold uppercase">
+            Referências por trás dos <span className="text-gradient">mapas</span>
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Os mapas foram elaborados e revisados com base em referências nacionais e internacionais
+            de psicofarmacologia, como Stahl, Goodman &amp; Gilman, Katzung e Cordioli, além de fontes
+            oficiais para a conferência de informações sobre medicamentos, receptores e segurança.
+          </p>
+          <details className="mt-3 border-t border-border pt-3">
+            <summary className="cursor-pointer text-sm font-semibold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              Ver referências utilizadas na elaboração e revisão
+            </summary>
+            <div className="mt-4 space-y-4 text-xs leading-relaxed text-muted-foreground">
+              <div>
+                <h3 className="font-semibold text-foreground">Livros e diretrizes</h3>
+                <ul className="mt-2 list-disc space-y-2 pl-4">
+                  <li>Stahl, S. M. <cite>Stahl’s Essential Psychopharmacology: Neuroscientific Basis and Practical Applications.</cite> Cambridge University Press.</li>
+                  <li>Brunton, L. L. et al. (orgs.). <cite>Goodman &amp; Gilman’s The Pharmacological Basis of Therapeutics.</cite> McGraw-Hill.</li>
+                  <li>Katzung, B. G. <cite>Basic &amp; Clinical Pharmacology.</cite> McGraw-Hill / AMGH.</li>
+                  <li>Schatzberg, A. F.; Nemeroff, C. B. (orgs.). <cite>The American Psychiatric Association Publishing Textbook of Psychopharmacology.</cite> APA Publishing.</li>
+                  <li>Taylor, D. M.; Barnes, T. R. E.; Young, A. H. <cite>The Maudsley Prescribing Guidelines in Psychiatry.</cite> Wiley.</li>
+                  <li>Cordioli, A. V. (org.). <cite>Psicofármacos: consulta rápida.</cite> Artmed.</li>
+                  <li>Sadock, B. J.; Sadock, V. A.; Ruiz, P. <cite>Compêndio de Psiquiatria (Kaplan &amp; Sadock).</cite> Artmed.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">Fontes oficiais e bases de consulta</h3>
+                <ul className="mt-2 list-disc space-y-2 pl-4">
+                  <li>Anvisa — Bulário Eletrônico: indicações e advertências aprovadas no Brasil.</li>
+                  <li>Ministério da Saúde — Formulário Terapêutico Nacional e Relação Nacional de Medicamentos Essenciais (RENAME).</li>
+                  <li>IUPHAR/BPS Guide to Pharmacology e NIMH PDSP Ki Database — alvos farmacológicos e afinidade de receptores.</li>
+                </ul>
+              </div>
+              <p>Conteúdo organizado para estudo e revisão visual. Não substitui as obras originais nem a avaliação clínica individual.</p>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -705,7 +702,7 @@ function Index() {
             Para quem quer o material principal e começar a estudar hoje.
           </p>
           <ul className="mt-4 space-y-2">
-            {itensPrincipais.map((i) => (
+            {itensPlano.map((i) => (
               <li key={i} className="flex gap-2 text-sm">
                 <span className="text-primary">✔</span>
                 <span>{i}</span>
@@ -753,7 +750,7 @@ function Index() {
           />
           </picture>
           <ul className="space-y-2">
-            {itensPrincipais.map((i) => (
+            {itensPlano.map((i) => (
               <li key={i} className="flex gap-2 text-sm">
                 <span className="text-primary">✔</span>
                 <span>{i}</span>
@@ -765,10 +762,6 @@ function Index() {
                 <span>{i}</span>
               </li>
             ))}
-            <li className="flex gap-2 text-sm">
-              <span className="text-accent">🎁</span>
-              <span>Acesso ao material principal e aos bônus em formato digital</span>
-            </li>
           </ul>
           <p className="mt-5 text-sm text-muted-foreground line-through">De R$ 79,90</p>
           <p className="font-display text-5xl font-bold text-gradient">R$ 19,90</p>
