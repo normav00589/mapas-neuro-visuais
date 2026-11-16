@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type MouseEvent, useEffect, useState } from "react";
-import { BookOpenCheck, Stethoscope, BrainCircuit, Timer, BookMarked, MessagesSquare } from "lucide-react";
+import { BookOpenCheck, Stethoscope, BrainCircuit, Timer, BookMarked, MessagesSquare, ShieldCheck, Copyright } from "lucide-react";
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
 import produtoPrincipalAvif from "@/assets/mockup-psicofarmacos-3d-multiformato.avif";
@@ -800,6 +800,28 @@ function Index() {
           é só enviar uma mensagem e devolvemos 100% do valor. Sem formulário interminável, sem
           justificativa e sem burocracia.
         </p>
+        <div className="mt-6 grid gap-3 text-left sm:grid-cols-2">
+          <div className="surface-card flex items-start gap-3">
+            <ShieldCheck className="mt-1 shrink-0 text-primary" size={28} strokeWidth={1.6} aria-hidden="true" />
+            <div>
+              <h3 className="text-base font-semibold">Compra segura</h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Pagamento em ambiente protegido. Seus dados de pagamento são informados apenas
+                na finalização da compra.
+              </p>
+            </div>
+          </div>
+          <div className="surface-card flex items-start gap-3">
+            <Copyright className="mt-1 shrink-0 text-primary" size={28} strokeWidth={1.6} aria-hidden="true" />
+            <div>
+              <h3 className="text-base font-semibold">Conteúdo protegido</h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Material protegido pela Lei de Direitos Autorais nº 9.610/1998.
+                Uso pessoal para estudo e consulta.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* DOBRA 11 — PASSO A PASSO */}
@@ -860,17 +882,26 @@ function Index() {
 
       {/* DOBRA 13 — RODAPÉ */}
       <footer className="mt-14 border-t border-border pt-6 text-center text-[0.7rem] leading-relaxed text-muted-foreground">
+        <p className="text-sm font-semibold text-foreground">Precisa de ajuda?</p>
+        <a className="mt-1 inline-block break-all py-2 text-sm text-primary underline underline-offset-4" href="mailto:suporte@escoladapsico.com.br">
+          suporte@escoladapsico.com.br
+        </a>
+        <nav aria-label="Informações legais" className="mb-5 mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs">
+          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="/termos-de-uso.html">Termos de Uso</a>
+          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="/politica-de-privacidade.html">Política de Privacidade</a>
+        </nav>
         <p>© {new Date().getFullYear()} Psicofármacos por Dentro. Todos os direitos reservados.</p>
         <p className="mt-2">
           Este site não é afiliado ao Facebook, Instagram, Google ou a qualquer uma dessas empresas.
           Após sair dessas plataformas, a responsabilidade pelo conteúdo é exclusivamente nossa.
         </p>
         <p className="mt-2">
-          Todo o material é protegido por direitos autorais. A reprodução, revenda ou
+          Conteúdo protegido pela Lei de Direitos Autorais nº 9.610/1998. A reprodução, revenda ou
           compartilhamento não autorizado é proibido e sujeito às penalidades da lei.
         </p>
         <p className="mt-2">
-          Conteúdo educacional. Não orienta prescrição, escolha, início, suspensão ou ajuste
+          Conteúdo educacional que complementa o estudo. Não substitui avaliação clínica,
+          supervisão profissional, livros ou manuais de referência. Não orienta prescrição, escolha, início, suspensão ou ajuste
           individual de medicamentos.
         </p>
       </footer>
