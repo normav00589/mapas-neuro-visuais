@@ -10,8 +10,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import displayFont from "../assets/fonts/oswald-latin.woff2?url";
-import bodyFont from "../assets/fonts/ibm-plex-sans-latin.woff2?url";
+import displayFont from "../assets/fonts/oswald-latin-optimized.woff2?url";
+import bodyFont from "../assets/fonts/ibm-plex-sans-latin-optimized.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { META_PIXEL_ID } from "../lib/meta-config";
 

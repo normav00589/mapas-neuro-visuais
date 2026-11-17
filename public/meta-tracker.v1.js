@@ -107,6 +107,8 @@
     window._fbq = fbq;
     var sdk = document.createElement("script");
     sdk.async = true;
+    // Keep the hero and fonts ahead on constrained networks; fbq queues events.
+    sdk.fetchPriority = "low";
     sdk.src = "https://connect.facebook.net/en_US/fbevents.js";
     document.head.appendChild(sdk);
   }
