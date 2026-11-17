@@ -255,6 +255,9 @@
 }
 .sales-section { padding-block: 2.25rem; }
 .sales-hero { padding-top: 2.5rem; }
+.sales-hero h1,
+.hero-subheadline { color: var(--brand-white); }
+.hero-headline-accent { color: oklch(0.746 0.16 232.661); }
 .sales-footer { padding-top: 2.5rem; padding-bottom: 4rem; }
 .theme-light {
   --foreground: var(--brand-night);

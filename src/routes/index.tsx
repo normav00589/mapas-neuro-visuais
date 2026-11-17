@@ -464,7 +464,7 @@ function Index() {
         </p>
         <h1 className="mt-3 text-[2rem] leading-[1.08] font-bold uppercase">
           Mais de 60 Mapas Visuais de Psicofármacos{" "}
-          <span className="text-gradient">para entender o que os remédios fazem no cérebro</span>
+          <span className="hero-headline-accent">para entender o que os remédios fazem no cérebro</span>
         </h1>
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[image:var(--gradient-neon)]" />
         <picture className="contents">
@@ -482,11 +482,11 @@ function Index() {
           className="mx-auto mt-4 w-full max-w-[320px] sm:max-w-sm"
         />
         </picture>
-        <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
+        <p className="hero-subheadline mt-2 text-[0.95rem] leading-relaxed">
           Em vez de páginas de texto, cada medicamento vira um caminho visual:{" "}
-          <span className="text-foreground">
+          <strong className="font-semibold">
             remédio → alvo → receptor → neurotransmissor → efeito
-          </span>
+          </strong>
           . Você abre o mapa, olha e entende.
         </p>
         <div className="mt-6">
