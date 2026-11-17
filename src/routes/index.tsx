@@ -202,7 +202,7 @@ function BasicPlanDownsellPopup({
           ×
         </button>
 
-        <div className="bg-[image:var(--gradient-neon)] px-5 py-3 text-center text-[oklch(0.15_0.04_259)]">
+        <div className="brand-tag px-5 py-3 text-center">
           <p className="font-display text-sm font-bold uppercase tracking-[0.08em]">
             Oferta liberada antes do checkout
           </p>
@@ -456,9 +456,9 @@ function Index() {
       <UrgencyBanner />
       <SocialProofToast />
       <BasicPlanDownsellPopup open={showBasicOffer} onClose={() => setShowBasicOffer(false)} />
-      <main className="mx-auto w-full max-w-lg px-4 pb-16 pt-12">
+      <main className="sales-page w-full pt-12">
         {/* DOBRA 1 — PROMESSA */}
-      <section className="pt-10 text-center">
+      <section className="sales-section theme-dark sales-hero text-center">
         <p className="text-[0.68rem] font-semibold tracking-[0.35em] text-primary">
           PSICOFARMACOLOGIA VISUAL
         </p>
@@ -498,7 +498,7 @@ function Index() {
       </section>
 
       {/* DOBRA 2 — TEMAS */}
-      <section className="mt-14">
+      <section className="sales-section theme-light tone-ice">
         <h2 className="text-center text-2xl font-bold uppercase">
           O que você vai <span className="text-gradient">encontrar</span>
         </h2>
@@ -538,7 +538,7 @@ function Index() {
       </section>
 
       {/* DOBRA 4 — DOR */}
-      <section className="mt-14" aria-labelledby="study-format-heading">
+      <section className="sales-section theme-light tone-white" aria-labelledby="study-format-heading">
         <div className="rounded-2xl bg-[image:var(--gradient-neon)] px-4 py-3 text-center">
           <p className="font-display text-lg font-bold uppercase text-[oklch(0.15_0.04_259)]">
             Você estuda, estuda… e continua misturando tudo
@@ -562,7 +562,7 @@ function Index() {
       <Testimonials />
 
       {/* DOBRA 6 — IDEAL PARA VOCÊ */}
-      <section className="mt-14" aria-labelledby="benefits-heading">
+      <section className="sales-section theme-light tone-ice" aria-labelledby="benefits-heading">
         <h2 id="benefits-heading" className="text-center text-2xl font-bold uppercase">
           Ideal para você que <span className="text-gradient">deseja</span>
         </h2>
@@ -582,7 +582,7 @@ function Index() {
       </section>
 
       {/* DOBRA 7 — TUDO QUE VOCÊ RECEBE */}
-      <section className="mt-14">
+      <section className="sales-section theme-light tone-white">
         <div className="surface-card">
           <span className="inline-block rounded-full border border-primary px-3 py-1 text-[0.65rem] font-semibold tracking-[0.2em] text-primary">
             ACESSO IMEDIATO
@@ -614,7 +614,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mt-8" aria-labelledby="references-heading">
+      <section className="sales-section theme-light tone-ice" aria-labelledby="references-heading">
         <div className="surface-card">
           <h2 id="references-heading" className="text-lg font-bold uppercase">
             Referências por trás dos <span className="text-gradient">mapas</span>
@@ -656,12 +656,12 @@ function Index() {
       </section>
 
       {/* DOBRA 8 — BÔNUS */}
-      <section className="mt-14">
+      <section className="sales-section theme-light tone-white">
         <h2 className="text-center text-2xl font-bold uppercase">
           Bônus <span className="text-gradient">exclusivos</span>
         </h2>
         <p className="mt-3 text-center">
-          <span className="inline-block rounded-full bg-accent px-4 py-1 text-xs font-semibold text-accent-foreground">
+          <span className="brand-tag inline-block rounded-full px-4 py-1 text-xs font-semibold">
             4 BÔNUS INCLUSOS NO PLANO COMPLETO
           </span>
         </p>
@@ -679,7 +679,7 @@ function Index() {
                 height={512}
                 className="mx-auto mt-2 aspect-square w-full rounded-xl object-cover"
               />
-              <span className="mt-3 inline-block rounded-full bg-[image:var(--gradient-neon)] px-3 py-1 text-[0.65rem] font-bold text-[oklch(0.15_0.04_259)]">
+              <span className="brand-tag mt-3 inline-block rounded-full px-3 py-1 text-[0.65rem] font-bold">
                 BÔNUS {i + 1}
               </span>
               <h3 className="mt-2 text-base font-semibold">{titulo}</h3>
@@ -694,7 +694,7 @@ function Index() {
       </section>
 
       {/* DOBRA 9 — PLANOS */}
-      <section id="planos" className="mt-14 scroll-mt-6">
+      <section id="planos" className="sales-section theme-dark scroll-mt-6">
         <h2 className="text-center text-2xl font-bold uppercase">
           Condição especial <span className="text-gradient">por tempo limitado</span>
         </h2>
@@ -733,9 +733,9 @@ function Index() {
         </div>
 
         {/* COMPLETO */}
-        <div className="mt-6 rounded-2xl border-2 border-accent bg-card p-4 shadow-[var(--shadow-neural)]">
+        <div className="mt-6 rounded-2xl border-2 border-primary bg-card p-4 shadow-[var(--shadow-neural)]">
           <p className="text-center">
-            <span className="inline-block rounded-full bg-accent px-4 py-1 text-xs font-bold tracking-wider text-accent-foreground">
+            <span className="brand-tag inline-block rounded-full px-4 py-1 text-xs font-bold tracking-wider">
               MAIS VENDIDO
             </span>
           </p>
@@ -801,7 +801,7 @@ function Index() {
       </section>
 
       {/* DOBRA 10 — GARANTIA */}
-      <section className="mt-14 text-center">
+      <section className="sales-section theme-light tone-white text-center">
         <img
           src={garantia}
           alt="Garantia de satisfação de 14 dias"
@@ -848,7 +848,7 @@ function Index() {
       </section>
 
       {/* DOBRA 11 — PASSO A PASSO */}
-      <section className="mt-14">
+      <section className="sales-section theme-light tone-ice">
         <h2 className="text-center text-2xl font-bold uppercase">
           Como funciona o <span className="text-gradient">acesso</span>
         </h2>
@@ -879,7 +879,7 @@ function Index() {
       </section>
 
       {/* DOBRA 12 — FAQ */}
-      <section className="mt-14">
+      <section className="sales-section theme-light tone-ice">
         <h2 className="text-center text-2xl font-bold uppercase">
           Perguntas <span className="text-gradient">frequentes</span>
         </h2>
@@ -904,7 +904,7 @@ function Index() {
       </section>
 
       {/* DOBRA 13 — RODAPÉ */}
-      <footer className="mt-14 border-t border-border pt-6 text-center text-[0.7rem] leading-relaxed text-muted-foreground">
+      <footer className="sales-footer theme-dark border-t border-border text-center text-[0.7rem] leading-relaxed text-muted-foreground">
         <p className="text-sm font-semibold text-foreground">Precisa de ajuda?</p>
         <a className="mt-1 inline-block break-all py-2 text-sm text-primary underline underline-offset-4" href="mailto:suporte@escoladapsico.com.br">
           suporte@escoladapsico.com.br

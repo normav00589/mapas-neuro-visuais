@@ -38,7 +38,7 @@ export function Testimonials() {
   }, [selected]);
 
   return (
-    <section ref={section} className="mt-14" aria-labelledby="testimonials-heading">
+    <section ref={section} className="sales-section theme-dark" aria-labelledby="testimonials-heading">
       <h2 id="testimonials-heading" className="text-center text-2xl font-bold uppercase">
         Veja quem comprou e o que está <span className="text-gradient">achando</span>
       </h2>
