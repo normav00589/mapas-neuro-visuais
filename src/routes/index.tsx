@@ -18,7 +18,7 @@ import bonus01Mockup from "@/assets/guia-neon-neurotransmissores.webp";
 import bonus02Mockup from "@/assets/guia-neon-psicofarmacos-receptores.webp";
 import bonus03Mockup from "@/assets/guia-neon-psicofarmacos-preventivos.webp";
 import bonus04Mockup from "@/assets/poster-neon-psicofarmacos.webp";
-import garantia from "@/assets/garantia-30.webp";
+import garantia from "@/assets/garantia-14.webp";
 import mapaBuspirona from "@/assets/buspirona_mapa_visual_da_ansiedade.webp";
 import mapaEscitalopram from "@/assets/escitalopram_mapa_visual_da_serotonina.webp";
 import mapaFluoxetina from "@/assets/fluoxetina_mapa_visual_da_sinapse.webp";
@@ -74,6 +74,8 @@ const CTA_HREF = "#planos";
 const CHECKOUT_BASICO = "https://app.zuptos.com.br/checkout/c5206cde71eadc83";
 const CHECKOUT_PRO = "https://app.zuptos.com.br/checkout/ca106b3ab212a766";
 const CHECKOUT_PRO_PROMO = "https://app.zuptos.com.br/checkout/9ccf98ec57105650";
+const PRECO_PRO = "R$ 24,90";
+const PRECO_PRO_PROMO = "R$ 17,90";
 const heroProduto = produtoPrincipalMockup;
 
 const MARKETING_PARAMS = [
@@ -190,7 +192,7 @@ function BasicPlanDownsellPopup({
       aria-modal="true"
       aria-labelledby="basic-downsell-title"
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-[0_24px_80px_-28px_color-mix(in_oklab,var(--sinapse)_70%,transparent)]">
+      <div className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-primary/30 bg-card shadow-[0_24px_80px_-28px_color-mix(in_oklab,var(--sinapse)_70%,transparent)]">
         <button
           type="button"
           onClick={onClose}
@@ -211,11 +213,11 @@ function BasicPlanDownsellPopup({
             Upgrade estratégico
           </p>
           <h2 id="basic-downsell-title" className="mt-2 font-display text-3xl font-bold uppercase leading-none">
-            Leve o Plano Pro com bônus por <span className="text-gradient">R$ 14,90</span>
+            Leve o Plano Pro com bônus por <span className="text-gradient">{PRECO_PRO_PROMO}</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Por só R$ 5,00 a mais que o Básico, você recebe os 60 mapas e ainda leva os bônus de
-            neurotransmissores, comparação rápida e revisão expressa.
+            Por só R$ 8,00 a mais que o Básico, leve os 60 mapas e 4 bônus para consultar
+            neurotransmissores, receptores, monitorização e as classes de psicofármacos.
           </p>
 
           <div className="mt-4 grid grid-cols-3 gap-2 text-center">
@@ -228,8 +230,8 @@ function BasicPlanDownsellPopup({
 
           <div className="mt-5 rounded-xl border border-accent/35 bg-accent/10 p-3">
             <p className="text-sm">
-              <span className="text-muted-foreground line-through">R$ 19,90</span>{" "}
-              <strong className="text-accent">hoje por R$ 14,90</strong>
+              <span className="text-muted-foreground line-through">{PRECO_PRO}</span>{" "}
+              <strong className="text-accent">hoje por {PRECO_PRO_PROMO}</strong>
             </p>
           </div>
 
@@ -240,7 +242,7 @@ function BasicPlanDownsellPopup({
               rel="noopener noreferrer"
               className="btn-cta"
             >
-              PEGAR PLANO PRO POR R$ 14,90
+              PEGAR PLANO PRO POR {PRECO_PRO_PROMO}
             </a>
             <a
               href={basicCheckoutHref}
@@ -398,6 +400,12 @@ const itensPlano = [
 ];
 
 const bonusBullets = bonusList.map(([, titulo]) => titulo);
+const aplicacoesBonus = [
+  "Retome a função de cada neurotransmissor antes de revisar os medicamentos.",
+  "Relacione o alvo farmacológico ao mecanismo que aparece nos mapas.",
+  "Revise pontos de monitorização, interações e sinais de alerta em um só material.",
+  "Tenha uma visão geral das classes sempre à vista, na tela ou impressa.",
+];
 
 const passos = [
   ["Clique no botão", ["Escolha o plano ideal", "Vá para o checkout seguro"]],
@@ -414,9 +422,9 @@ const faq = [
   ["Em quanto tempo recebo o acesso?", "Na hora. Assim que o pagamento é confirmado, o link chega no seu e-mail."],
   ["Funciona no celular?", "Sim, foi pensado para leitura no celular, e também abre normalmente em tablet e computador."],
   ["Serve pra qual curso?", "Psicologia, Medicina, Farmácia, Enfermagem e demais áreas da saúde, além de profissionais que revisam psicofarmacologia."],
-  ["Qual a diferença entre os planos?", `Os dois planos incluem os mesmos 60 mapas visuais e os painéis “Não Confunda”. O Plano Completo acrescenta os 4 bônus: ${bonusBullets.slice(0, -1).join("; ")} e ${bonusBullets.at(-1)}. O Plano Básico não inclui esses bônus.`],
+  ["Qual a diferença entre os planos?", `Os dois planos incluem os mesmos 60 mapas visuais e os painéis “Não Confunda”. O Plano Pro (Completo) acrescenta os 4 bônus: ${bonusBullets.slice(0, -1).join("; ")} e ${bonusBullets.at(-1)}. O Plano Básico não inclui esses bônus.`],
   ["O material ensina a prescrever ou ajustar medicação?", "Não. O conteúdo é educacional, voltado ao estudo e à consulta, e não orienta prescrição, escolha, início, suspensão ou ajuste individual de medicamentos."],
-  ["E se eu não gostar?", "Você tem 30 dias de garantia. É só pedir o reembolso dentro do prazo e devolvemos o valor, sem burocracia."],
+  ["E se eu não gostar?", "Você tem 14 dias, a partir da compra, para conhecer o material e avaliar se ele faz sentido para seus estudos. Se não ficar satisfeito, solicite o reembolso pelo e-mail suporte@escoladapsico.com.br dentro desse prazo. Devolvemos 100% do valor pago."],
 ];
 
 function Index() {
@@ -731,11 +739,20 @@ function Index() {
               MAIS VENDIDO
             </span>
           </p>
-          <h3 className="mt-3 font-display text-2xl font-bold uppercase">Plano Completo</h3>
+          <h3 className="mt-3 font-display text-2xl font-bold uppercase">Plano Pro — Completo</h3>
           <p className="text-sm text-primary">60 mapas + todos os bônus</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Para quem quer entender, comparar e revisar tudo com o pacote inteiro.
+            Para quem quer ir além do mapa individual: entender os mecanismos, comparar alvos
+            e revisar as principais classes com materiais que se complementam.
           </p>
+          <div className="mt-4 rounded-xl border border-primary/25 bg-primary/5 p-3">
+            <p className="text-sm font-semibold text-primary">Do mecanismo à revisão, em um pacote só</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              Use os mapas para estudar cada tema, consulte a tabela para relacionar receptores
+              e alvos e retome o conjunto no pôster. Os bônus ampliam a consulta sem trocar
+              o formato visual por mais capítulos de texto corrido.
+            </p>
+          </div>
           <picture className="contents">
           <source srcSet={produtoPrincipalAvif} type="image/avif" />
           <img
@@ -756,19 +773,22 @@ function Index() {
                 <span>{i}</span>
               </li>
             ))}
-            {bonusBullets.map((i) => (
-              <li key={i} className="flex gap-2 text-sm">
+            {bonusBullets.map((titulo, i) => (
+              <li key={titulo} className="flex gap-2 text-sm">
                 <span className="text-accent">🎁</span>
-                <span>{i}</span>
+                <div>
+                  <span className="font-semibold">{titulo}</span>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{aplicacoesBonus[i]}</p>
+                </div>
               </li>
             ))}
           </ul>
           <p className="mt-5 text-sm text-muted-foreground line-through">De R$ 79,90</p>
-          <p className="font-display text-5xl font-bold text-gradient">R$ 19,90</p>
+          <p className="font-display text-5xl font-bold text-gradient">{PRECO_PRO}</p>
           <p className="text-xs text-muted-foreground">Pagamento único • à vista</p>
           <div className="mt-4">
             <Cta
-              label="QUERO O PLANO COMPLETO"
+              label="QUERO O PLANO PRO COMPLETO"
               href={CHECKOUT_PRO}
             />
           </div>
@@ -784,7 +804,7 @@ function Index() {
       <section className="mt-14 text-center">
         <img
           src={garantia}
-          alt="Selo de garantia de 30 dias"
+          alt="Garantia de satisfação de 14 dias"
           loading="lazy"
           decoding="async"
           fetchPriority="low"
@@ -793,13 +813,16 @@ function Index() {
           className="mx-auto w-40"
         />
         <h2 className="mt-2 text-2xl font-bold uppercase">
-          Garantia de <span className="text-gradient">30 dias</span>
+          Garantia de <span className="text-gradient">14 dias</span>
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Baixe, use e estude sem medo. Se em até 30 dias você achar que o material não te ajudou,
-          é só enviar uma mensagem e devolvemos 100% do valor. Sem formulário interminável, sem
-          justificativa e sem burocracia.
+          Você tem 14 dias, a partir da compra, para baixar os mapas, explorar os conteúdos
+          e experimentar o material nos seus estudos. Se não ficar satisfeito, peça o reembolso
+          dentro desse prazo pelo e-mail de suporte e receba 100% do valor pago de volta.
         </p>
+        <a href="mailto:suporte@escoladapsico.com.br" className="mt-2 inline-block break-all py-2 text-xs text-primary underline underline-offset-4">
+          suporte@escoladapsico.com.br
+        </a>
         <div className="mt-6 grid gap-3 text-left sm:grid-cols-2">
           <div className="surface-card flex items-start gap-3">
             <ShieldCheck className="mt-1 shrink-0 text-primary" size={28} strokeWidth={1.6} aria-hidden="true" />
