@@ -368,6 +368,7 @@ const temas = [
 ];
 
 const idealPara = [
+  "Estuda ou atua em Psicologia, Medicina, Enfermagem, Farmácia ou outra área da saúde",
   "Quer revisar para provas sem reler capítulos inteiros",
   "Precisa responder com mais segurança no estágio",
   "Quer organizar classes, receptores e efeitos no lugar certo",
