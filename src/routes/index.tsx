@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type MouseEvent, useEffect, useState } from "react";
-import { BookOpenCheck, Stethoscope, BrainCircuit, Timer, BookMarked, MessagesSquare, ShieldCheck, Copyright } from "lucide-react";
+import { Check, ShieldCheck, Copyright } from "lucide-react";
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
 import produtoPrincipalAvif from "@/assets/mockup-psicofarmacos-3d-multiformato.avif";
@@ -19,6 +19,8 @@ import bonus02Mockup from "@/assets/guia-neon-psicofarmacos-receptores.webp";
 import bonus03Mockup from "@/assets/guia-neon-psicofarmacos-preventivos.webp";
 import bonus04Mockup from "@/assets/poster-neon-psicofarmacos.webp";
 import garantia from "@/assets/garantia-14.webp";
+import bibliotecaMockupAvif from "@/assets/mockup-biblioteca-multidispositivo.avif";
+import bibliotecaMockupWebp from "@/assets/mockup-biblioteca-multidispositivo.webp";
 import mapaBuspirona from "@/assets/buspirona_mapa_visual_da_ansiedade.webp";
 import mapaEscitalopram from "@/assets/escitalopram_mapa_visual_da_serotonina.webp";
 import mapaFluoxetina from "@/assets/fluoxetina_mapa_visual_da_sinapse.webp";
@@ -366,12 +368,12 @@ const temas = [
 ];
 
 const idealPara = [
-  { icon: BookOpenCheck, tone: "cyan", title: "Passar em provas", description: "Revisar farmacologia sem reler capítulos inteiros" },
-  { icon: Stethoscope, tone: "pink", title: "Segurança no estágio", description: "Saber o que cada classe faz quando perguntarem" },
-  { icon: BrainCircuit, tone: "violet", title: "Organizar a cabeça", description: "Colocar nomes, classes e receptores no lugar certo" },
-  { icon: Timer, tone: "amber", title: "Ganhar tempo", description: "Estudar em blocos curtos, com material direto ao ponto" },
-  { icon: BookMarked, tone: "green", title: "Revisar sempre", description: "Ter uma referência para consultar o ano inteiro" },
-  { icon: MessagesSquare, tone: "blue", title: "Explicar melhor", description: "Falar de mecanismo com clareza e sem enrolação" },
+  "Quer revisar para provas sem reler capítulos inteiros",
+  "Precisa responder com mais segurança no estágio",
+  "Quer organizar classes, receptores e efeitos no lugar certo",
+  "Tem pouco tempo e precisa estudar em blocos mais curtos",
+  "Busca uma referência visual para consultar o ano inteiro",
+  "Quer explicar mecanismos com clareza e sem enrolação",
 ] as const;
 
 const bonusList = [
@@ -562,23 +564,44 @@ function Index() {
       <Testimonials />
 
       {/* DOBRA 6 — IDEAL PARA VOCÊ */}
-      <section className="sales-section theme-light tone-ice" aria-labelledby="benefits-heading">
-        <h2 id="benefits-heading" className="text-center text-2xl font-bold uppercase">
-          Ideal para você que <span className="text-gradient">deseja</span>
-        </h2>
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          {idealPara.map(({ icon: Icon, tone, title, description }) => (
-            <article key={title} className={`benefit-card benefit-${tone}`}>
-              <div className="benefit-visual" aria-hidden="true">
-                <Icon size={44} strokeWidth={1.6} />
-              </div>
-              <div className="benefit-copy">
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            </article>
-          ))}
+      <section className="sales-section theme-light tone-ice ideal-section" aria-labelledby="benefits-heading">
+        <div className="ideal-heading">
+          <span className="ideal-eyebrow">Ideal para você</span>
+          <h2 id="benefits-heading">
+            Um material para quem precisa <span className="text-gradient">entender, comparar e revisar</span>
+          </h2>
+          <p>
+            Transforme mecanismos, classes e receptores em uma revisão mais clara — na prova,
+            no estágio ou na rotina.
+          </p>
         </div>
+
+        <ul className="ideal-list" aria-label="Para quem o material é indicado">
+          {idealPara.map((item) => (
+            <li key={item}>
+              <span className="ideal-check" aria-hidden="true">
+                <Check size={18} strokeWidth={2.75} />
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <figure className="ideal-product-visual">
+          <picture>
+            <source srcSet={bibliotecaMockupAvif} type="image/avif" />
+            <img
+              src={bibliotecaMockupWebp}
+              alt="Apresentação ilustrativa do Psicofármacos por Dentro no tablet, computador e celular"
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              width={960}
+              height={540}
+            />
+          </picture>
+          <figcaption>Material digital para estudar no celular, tablet ou computador.</figcaption>
+        </figure>
       </section>
 
       {/* DOBRA 7 — TUDO QUE VOCÊ RECEBE */}
