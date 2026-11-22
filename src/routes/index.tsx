@@ -18,6 +18,7 @@ import bonus01Mockup from "@/assets/guia-neon-neurotransmissores.webp";
 import bonus02Mockup from "@/assets/guia-neon-psicofarmacos-receptores.webp";
 import bonus03Mockup from "@/assets/guia-neon-psicofarmacos-preventivos.webp";
 import bonus04Mockup from "@/assets/poster-neon-psicofarmacos.webp";
+import bonus05Mockup from "@/assets/audioacademy-psico-bonus-05.avif";
 import garantia from "@/assets/garantia-14.webp";
 import bibliotecaMockupAvif from "@/assets/mockup-biblioteca-multidispositivo.avif";
 import bibliotecaMockupWebp from "@/assets/mockup-biblioteca-multidispositivo.webp";
@@ -218,12 +219,12 @@ function BasicPlanDownsellPopup({
             Leve o Plano Pro com bônus por <span className="text-gradient">{PRECO_PRO_PROMO}</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Por só R$ 8,00 a mais que o Básico, leve os 60 mapas e 4 bônus para consultar
-            neurotransmissores, receptores, monitorização e as classes de psicofármacos.
+            Por só R$ 8,00 a mais que o Básico, leve os 60 mapas e 5 bônus para consultar
+            neurotransmissores, receptores, monitorização, classes e revisar também por áudio.
           </p>
 
           <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-            {["60 mapas", "4 bônus", "Acesso imediato"].map((item) => (
+            {["60 mapas", "5 bônus", "Acesso imediato"].map((item) => (
               <div key={item} className="rounded-xl border border-border bg-background/35 px-2 py-3">
                 <p className="text-xs font-semibold">{item}</p>
               </div>
@@ -382,6 +383,7 @@ const bonusList = [
   [bonus02Mockup, "Tabela Visual de Receptores e Alvos", "Uma visão prática de 5-HT, D2, H1, M1, GABA-A e outros alvos clínicos.", "R$ 29,00"],
   [bonus03Mockup, "Protocolos de Monitorização e Segurança", "QT, clozapina, lítio, interações e sinais de alerta para consulta rápida.", "R$ 27,00"],
   [bonus04Mockup, "Pôster Resumo dos Psicofármacos", "Uma visão geral das classes e alvos para deixar sempre à vista.", "R$ 24,00"],
+  [bonus05Mockup, "AudioAcademy Psico — Audiobooks de Revisão", "Conteúdos em áudio para revisar psicofarmacologia de forma prática na rotina de estudos.", null],
 ];
 
 const itensPrincipais = [
@@ -408,6 +410,7 @@ const aplicacoesBonus = [
   "Relacione o alvo farmacológico ao mecanismo que aparece nos mapas.",
   "Revise pontos de monitorização, interações e sinais de alerta em um só material.",
   "Tenha uma visão geral das classes sempre à vista, na tela ou impressa.",
+  "Retome os principais conteúdos em áudio e complemente sua revisão visual.",
 ];
 
 const passos = [
@@ -425,7 +428,7 @@ const faq = [
   ["Em quanto tempo recebo o acesso?", "Na hora. Assim que o pagamento é confirmado, o link chega no seu e-mail."],
   ["Funciona no celular?", "Sim, foi pensado para leitura no celular, e também abre normalmente em tablet e computador."],
   ["Serve pra qual curso?", "Psicologia, Medicina, Farmácia, Enfermagem e demais áreas da saúde, além de profissionais que revisam psicofarmacologia."],
-  ["Qual a diferença entre os planos?", `Os dois planos incluem os mesmos 60 mapas visuais e os painéis “Não Confunda”. O Plano Pro (Completo) acrescenta os 4 bônus: ${bonusBullets.slice(0, -1).join("; ")} e ${bonusBullets.at(-1)}. O Plano Básico não inclui esses bônus.`],
+  ["Qual a diferença entre os planos?", `Os dois planos incluem os mesmos 60 mapas visuais e os painéis “Não Confunda”. O Plano Pro (Completo) acrescenta os 5 bônus: ${bonusBullets.slice(0, -1).join("; ")} e ${bonusBullets.at(-1)}. O Plano Básico não inclui esses bônus.`],
   ["O material ensina a prescrever ou ajustar medicação?", "Não. O conteúdo é educacional, voltado ao estudo e à consulta, e não orienta prescrição, escolha, início, suspensão ou ajuste individual de medicamentos."],
   ["E se eu não gostar?", "Você tem 14 dias, a partir da compra, para conhecer o material e avaliar se ele faz sentido para seus estudos. Se não ficar satisfeito, solicite o reembolso pelo e-mail suporte@escoladapsico.com.br dentro desse prazo. Devolvemos 100% do valor pago."],
 ];
@@ -476,7 +479,7 @@ function Index() {
         <source media={mobileHeroMedia} srcSet={heroMockupMobileWebp} type="image/webp" />
         <img
           src={heroMockupWebp}
-          alt="Mockup do material digital Psicofármacos por Dentro com celular, quatro bônus e mapas visuais"
+          alt="Mockup do material digital Psicofármacos por Dentro com celular, bônus e mapas visuais"
           width={768}
           height={768}
           loading="eager"
@@ -686,7 +689,7 @@ function Index() {
         </h2>
         <p className="mt-3 text-center">
           <span className="brand-tag inline-block rounded-full px-4 py-1 text-xs font-semibold">
-            4 BÔNUS INCLUSOS NO PLANO COMPLETO
+            5 BÔNUS INCLUSOS NO PLANO PRO
           </span>
         </p>
         <div className="mt-5 space-y-4">
@@ -709,8 +712,14 @@ function Index() {
               <h3 className="mt-2 text-base font-semibold">{titulo}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
               <p className="mt-2 text-sm">
-                <span className="text-muted-foreground line-through">{valor}</span>{" "}
-                <span className="font-display font-bold text-primary">GRÁTIS</span>
+                {valor ? (
+                  <>
+                    <span className="text-muted-foreground line-through">{valor}</span>{" "}
+                    <span className="font-display font-bold text-primary">GRÁTIS</span>
+                  </>
+                ) : (
+                  <span className="font-display font-bold text-primary">INCLUSO NO PLANO PRO</span>
+                )}
               </p>
             </div>
           ))}
@@ -773,8 +782,8 @@ function Index() {
             <p className="text-sm font-semibold text-primary">Do mecanismo à revisão, em um pacote só</p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
               Use os mapas para estudar cada tema, consulte a tabela para relacionar receptores
-              e alvos e retome o conjunto no pôster. Os bônus ampliam a consulta sem trocar
-              o formato visual por mais capítulos de texto corrido.
+              e alvos, retome o conjunto no pôster e revise também com os audiobooks. Os bônus
+              ampliam a consulta sem trocar o conteúdo direto por mais capítulos de texto corrido.
             </p>
           </div>
           <picture className="contents">
