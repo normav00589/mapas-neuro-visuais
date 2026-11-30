@@ -112,6 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script async src="https://deuroi.com.br/utm/px6vnwezwmbycf84bqg527ce.js" />
         {/* Register visits independently of the app's hydration time. */}
         <script
           src="/meta-tracker.v1.js"
