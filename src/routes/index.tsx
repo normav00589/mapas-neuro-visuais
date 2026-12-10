@@ -129,11 +129,10 @@ function DeferredMount({
     if (mounted) return;
 
     const reveal = () => setMounted(true);
-    const fallback = window.setTimeout(reveal, 6000);
 
     if (!("IntersectionObserver" in window)) {
       reveal();
-      return () => window.clearTimeout(fallback);
+      return;
     }
 
     const observer = new IntersectionObserver(
@@ -148,10 +147,7 @@ function DeferredMount({
 
     if (container.current) observer.observe(container.current);
 
-    return () => {
-      window.clearTimeout(fallback);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, [mounted]);
 
   return (
