@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 import fluoxetina from "@/assets/fluoxetina_mapa_visual_da_sinapse.webp";
+import fluoxetinaAvif from "@/assets/fluoxetina_mapa_visual_da_sinapse.avif";
 
 export function StudyComparison() {
   const [position, setPosition] = useState(50);
@@ -11,8 +12,11 @@ export function StudyComparison() {
         <span>Texto corrido</span><span>Mapa visual</span>
       </div>
       <div className="study-comparison-frame">
-        <img src={fluoxetina} alt="Mapa visual de fluoxetina: classe ISRS, transportador SERT e recaptação de serotonina"
-          width={475} height={672} loading="lazy" decoding="async" fetchPriority="low" draggable={false} />
+        <picture className="contents">
+          <source srcSet={fluoxetinaAvif} type="image/avif" />
+          <img src={fluoxetina} alt="Mapa visual de fluoxetina: classe ISRS, transportador SERT e recaptação de serotonina"
+            width={475} height={672} loading="lazy" decoding="async" fetchPriority="low" draggable={false} />
+        </picture>
         <div className="study-comparison-before">
           <div className="study-comparison-paper">
             <p className="study-comparison-kicker">Psicofarmacologia · Material de estudo</p>

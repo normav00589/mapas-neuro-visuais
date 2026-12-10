@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type MouseEvent, useEffect, useState } from "react";
+import { lazy, Suspense, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { Check, ShieldCheck, Copyright } from "lucide-react";
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
@@ -42,8 +42,13 @@ import mapaDopaminaAvif from "@/assets/mapa_visual_da_dopamina.avif";
 import mapaClonazepamAvif from "@/assets/mapa_visual_do_clonazepam.avif";
 import mapaBloqueioAlfa1Avif from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica.avif";
 import mapaBloqueioD2Avif from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.avif";
-import { Testimonials } from "@/components/Testimonials";
-import { StudyComparison } from "@/components/StudyComparison";
+
+const LazyTestimonials = lazy(() =>
+  import("@/components/Testimonials").then((module) => ({ default: module.Testimonials })),
+);
+const LazyStudyComparison = lazy(() =>
+  import("@/components/StudyComparison").then((module) => ({ default: module.StudyComparison })),
+);
 
 const mobileHeroMedia = "(max-width: 39.999rem)";
 
@@ -107,6 +112,54 @@ const socialProofEvents = [
   { name: "João Pedro", city: "Goiânia", plan: "Plano Completo" },
   { name: "Aline", city: "Porto Alegre", plan: "Plano Básico" },
 ] as const;
+
+function DeferredMount({
+  children,
+  className,
+  minHeight,
+}: {
+  children: ReactNode;
+  className?: string;
+  minHeight: number;
+}) {
+  const container = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    if (mounted) return;
+
+    const reveal = () => setMounted(true);
+    const fallback = window.setTimeout(reveal, 6000);
+
+    if (!("IntersectionObserver" in window)) {
+      reveal();
+      return () => window.clearTimeout(fallback);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          reveal();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+
+    if (container.current) observer.observe(container.current);
+
+    return () => {
+      window.clearTimeout(fallback);
+      observer.disconnect();
+    };
+  }, [mounted]);
+
+  return (
+    <div ref={container} className={className} style={mounted ? undefined : { minHeight }}>
+      {mounted ? <Suspense fallback={null}>{children}</Suspense> : null}
+    </div>
+  );
+}
 
 function Cta({
   label = "QUERO MEUS 60 MAPAS VISUAIS",
@@ -557,7 +610,9 @@ function Index() {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Fluoxetina: o mesmo mecanismo em dois formatos.
           </p>
-          <StudyComparison />
+          <DeferredMount minHeight={720}>
+            <LazyStudyComparison />
+          </DeferredMount>
           <div className="mt-5">
             <Cta label="QUERO ESTUDAR COM OS MAPAS" />
           </div>
@@ -565,7 +620,9 @@ function Index() {
       </section>
 
       {/* DOBRA 5 — DEPOIMENTOS */}
-      <Testimonials />
+      <DeferredMount className="theme-dark deferred-testimonials" minHeight={900}>
+        <LazyTestimonials />
+      </DeferredMount>
 
       {/* DOBRA 6 — IDEAL PARA VOCÊ */}
       <section className="sales-section theme-light tone-ice ideal-section" aria-labelledby="benefits-heading">

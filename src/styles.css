@@ -255,6 +255,12 @@
 }
 .sales-section { padding-block: 2.25rem; }
 .sales-hero { padding-top: 2.5rem; }
+.sales-section:not(.sales-hero),
+.sales-footer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 900px;
+}
+.deferred-testimonials { background: var(--background); }
 .sales-hero h1,
 .hero-subheadline { color: var(--brand-white); }
 .hero-headline-accent { color: oklch(0.746 0.16 232.661); }
