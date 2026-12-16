@@ -6,8 +6,8 @@ import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformat
 import produtoPrincipalAvif from "@/assets/mockup-psicofarmacos-3d-multiformato.avif";
 import heroMockupAvif from "@/assets/mockup-psicofarmacos-bundle-aprovado-20261104.avif";
 import heroMockupWebp from "@/assets/mockup-psicofarmacos-bundle-aprovado-20261104.webp";
-import heroMockupMobileAvif from "@/assets/mockup-psicofarmacos-bundle-mobile-640.avif";
-import heroMockupMobileWebp from "@/assets/mockup-psicofarmacos-bundle-mobile-640.webp";
+import heroMockupMobileAvif from "@/assets/mockup-psicofarmacos-bundle-mobile-400.avif";
+import heroMockupMobileWebp from "@/assets/mockup-psicofarmacos-bundle-mobile-400.webp";
 import mapa01 from "@/assets/mapa-01.jpg";
 import mapa02 from "@/assets/mapa-02.jpg";
 import mapa03 from "@/assets/mapa-03.jpg";
@@ -32,16 +32,16 @@ import mapaDopamina from "@/assets/mapa_visual_da_dopamina.webp";
 import mapaClonazepam from "@/assets/mapa_visual_do_clonazepam.webp";
 import mapaBloqueioAlfa1 from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica.webp";
 import mapaBloqueioD2 from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.webp";
-import mapaBuspironaAvif from "@/assets/buspirona_mapa_visual_da_ansiedade.avif";
-import mapaEscitalopramAvif from "@/assets/escitalopram_mapa_visual_da_serotonina.avif";
-import mapaFluoxetinaAvif from "@/assets/fluoxetina_mapa_visual_da_sinapse.avif";
-import mapaCitalopramAvif from "@/assets/mapa_neon_do_citalopram_e_serotonina.avif";
-import mapaBupropionaAvif from "@/assets/mapa_visual_da_bupropiona_nos_neuronios.avif";
-import mapaCarbamazepinaAvif from "@/assets/mapa_visual_da_carbamazepina.avif";
-import mapaDopaminaAvif from "@/assets/mapa_visual_da_dopamina.avif";
-import mapaClonazepamAvif from "@/assets/mapa_visual_do_clonazepam.avif";
-import mapaBloqueioAlfa1Avif from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica.avif";
-import mapaBloqueioD2Avif from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais.avif";
+import mapaBuspironaAvif from "@/assets/buspirona_mapa_visual_da_ansiedade-240.avif";
+import mapaEscitalopramAvif from "@/assets/escitalopram_mapa_visual_da_serotonina-240.avif";
+import mapaFluoxetinaAvif from "@/assets/fluoxetina_mapa_visual_da_sinapse-240.avif";
+import mapaCitalopramAvif from "@/assets/mapa_neon_do_citalopram_e_serotonina-240.avif";
+import mapaBupropionaAvif from "@/assets/mapa_visual_da_bupropiona_nos_neuronios-240.avif";
+import mapaCarbamazepinaAvif from "@/assets/mapa_visual_da_carbamazepina-240.avif";
+import mapaDopaminaAvif from "@/assets/mapa_visual_da_dopamina-240.avif";
+import mapaClonazepamAvif from "@/assets/mapa_visual_do_clonazepam-240.avif";
+import mapaBloqueioAlfa1Avif from "@/assets/bloqueio_alfa_1_e_hipotensao_ortostatica-240.avif";
+import mapaBloqueioD2Avif from "@/assets/bloqueio_d2_e_efeitos_extrapiramidais-240.avif";
 
 const LazyTestimonials = lazy(() =>
   import("@/components/Testimonials").then((module) => ({ default: module.Testimonials })),
