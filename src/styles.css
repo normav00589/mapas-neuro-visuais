@@ -263,7 +263,18 @@
 .deferred-testimonials { background: var(--background); }
 .sales-hero h1,
 .hero-subheadline { color: var(--brand-white); }
+.hero-headline {
+  max-width: 30rem;
+  margin-inline: auto;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
 .hero-headline-accent { color: oklch(0.746 0.16 232.661); }
+.hero-headline-path {
+  color: var(--brand-sky);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--brand-sky) 24%, transparent);
+}
 .sales-footer { padding-top: 2.5rem; padding-bottom: 4rem; }
 .theme-light {
   --foreground: var(--brand-night);
