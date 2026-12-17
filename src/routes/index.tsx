@@ -790,36 +790,6 @@ function Index() {
           Escolha a opção ideal para você
         </p>
 
-        {/* BÁSICO */}
-        <div className="surface-card mt-6">
-          <h3 className="font-display text-xl font-bold uppercase">Plano Básico</h3>
-          <p className="text-sm text-primary">Os 60 mapas visuais</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Para quem quer o material principal e começar a estudar hoje.
-          </p>
-          <ul className="mt-4 space-y-2">
-            {itensPlano.map((i) => (
-              <li key={i} className="flex gap-2 text-sm">
-                <span className="text-primary">✔</span>
-                <span>{i}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-sm text-muted-foreground line-through">De R$ 39,90</p>
-          <p className="font-display text-4xl font-bold">R$ 9,90</p>
-          <p className="text-xs text-muted-foreground">Pagamento único • à vista</p>
-          <div className="mt-4">
-            <Cta
-              label="QUERO O PLANO BÁSICO"
-              href={CHECKOUT_BASICO}
-              onClick={(event) => {
-                event.preventDefault();
-                setShowBasicOffer(true);
-              }}
-            />
-          </div>
-        </div>
-
         {/* COMPLETO */}
         <div className="mt-6 rounded-2xl border-2 border-primary bg-card p-4 shadow-[var(--shadow-neural)]">
           <p className="text-center">
@@ -878,6 +848,36 @@ function Index() {
             <Cta
               label="QUERO O PLANO PRO COMPLETO"
               href={CHECKOUT_PRO}
+            />
+          </div>
+        </div>
+
+        {/* BÁSICO */}
+        <div className="surface-card mt-6">
+          <h3 className="font-display text-xl font-bold uppercase">Plano Básico</h3>
+          <p className="text-sm text-primary">Os 60 mapas visuais</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Para quem quer o material principal e começar a estudar hoje.
+          </p>
+          <ul className="mt-4 space-y-2">
+            {itensPlano.map((i) => (
+              <li key={i} className="flex gap-2 text-sm">
+                <span className="text-primary">✔</span>
+                <span>{i}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-muted-foreground line-through">De R$ 39,90</p>
+          <p className="font-display text-4xl font-bold">R$ 9,90</p>
+          <p className="text-xs text-muted-foreground">Pagamento único • à vista</p>
+          <div className="mt-4">
+            <Cta
+              label="QUERO O PLANO BÁSICO"
+              href={CHECKOUT_BASICO}
+              onClick={(event) => {
+                event.preventDefault();
+                setShowBasicOffer(true);
+              }}
             />
           </div>
         </div>
