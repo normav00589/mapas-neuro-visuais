@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { Check, ShieldCheck, Copyright } from "lucide-react";
+import { Brain, Check, ShieldCheck, Copyright } from "lucide-react";
 
 import produtoPrincipalMockup from "@/assets/mockup-psicofarmacos-3d-multiformato.webp";
 import produtoPrincipalAvif from "@/assets/mockup-psicofarmacos-3d-multiformato.avif";
@@ -454,14 +454,6 @@ const itensPlano = [
 ];
 
 const bonusBullets = bonusList.map(([, titulo]) => titulo);
-const aplicacoesBonus = [
-  "Retome a função de cada neurotransmissor antes de revisar os medicamentos.",
-  "Relacione o alvo farmacológico ao mecanismo que aparece nos mapas.",
-  "Revise pontos de monitorização, interações e sinais de alerta em um só material.",
-  "Tenha uma visão geral das classes sempre à vista, na tela ou impressa.",
-  "Retome os principais conteúdos em áudio e complemente sua revisão visual.",
-];
-
 const passos = [
   ["Clique no botão", ["Escolha o plano ideal", "Vá para o checkout seguro"]],
   ["Faça o pagamento", ["Pix, cartão ou boleto", "Confirmação automática"]],
@@ -514,15 +506,19 @@ function Index() {
       <main className="sales-page w-full pt-12">
         {/* DOBRA 1 — PROMESSA */}
       <section className="sales-section theme-dark sales-hero text-center">
-        <p className="text-[0.68rem] font-semibold tracking-[0.35em] text-primary">
-          PSICOFARMACOLOGIA VISUAL
+        <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-primary shadow-[0_0_24px_color-mix(in_srgb,var(--primary)_25%,transparent)]">
+          <Brain size={15} strokeWidth={2} aria-hidden="true" />
+          Psicofármacos por Dentro
         </p>
         <h1 className="hero-headline mt-3 font-bold uppercase">
-          Entenda e diferencie cada psicofármaco:{" "}
-          <span className="hero-headline-accent">mais de 60 mapas visuais</span>,{" "}
-          <span className="hero-headline-path">do receptor ao efeito</span>, para estudar, revisar ou
-          consultar na faculdade, no estágio e na rotina profissional.
+          <span className="hero-headline-accent">Mais de 60 mapas visuais</span> para entender o que os{" "}
+          <span className="text-[var(--brand-amber)]">psicofármacos</span>{" "}
+          <span className="hero-headline-path">fazem no cérebro</span>.
         </h1>
+        <p className="mx-auto mt-3 max-w-[22rem] text-[0.9rem] font-medium leading-snug text-[var(--brand-peach)]">
+          Do receptor ao efeito: diferencie cada remédio para estudar, revisar e consultar na
+          faculdade, no estágio e na rotina profissional.
+        </p>
         <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-[image:var(--gradient-neon)]" />
         <picture className="contents">
         <source media={mobileHeroMedia} srcSet={heroMockupMobileAvif} type="image/avif" />
@@ -747,10 +743,47 @@ function Index() {
             5 BÔNUS INCLUSOS NO PLANO PRO
           </span>
         </p>
-        <div className="mt-5 space-y-4">
-          {bonusList.map(([img, titulo, desc, valor], i) => (
-            <div key={titulo as string} className="surface-card text-center">
-              <p className="text-sm tracking-[0.3em] text-primary">★★★★★</p>
+        {(() => {
+          const [destImg, destTitulo, destDesc, destValor] = bonusList[0] ?? [];
+          return (
+            <div className="surface-card mx-auto mt-6 max-w-md overflow-hidden p-0 text-center">
+              <div className="brand-tag px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.2em]">
+                ★ Bônus em destaque
+              </div>
+              <div className="p-4">
+                <img
+                  src={destImg as string}
+                  alt={destTitulo as string}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                  width={512}
+                  height={512}
+                  className="mx-auto aspect-square w-full max-w-[17rem] rounded-xl object-cover"
+                />
+                <span className="brand-tag mt-3 inline-block rounded-full px-3 py-1 text-[0.65rem] font-bold">
+                  BÔNUS 1
+                </span>
+                <h3 className="mt-2 text-lg font-semibold">{destTitulo}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{destDesc}</p>
+                <p className="mt-2 text-sm">
+                  <span className="text-muted-foreground line-through">{destValor}</span>{" "}
+                  <span className="font-display font-bold text-primary">GRÁTIS</span>
+                </p>
+              </div>
+            </div>
+          );
+        })()}
+
+        <p className="mt-6 text-center text-sm font-semibold text-primary">
+          + {bonusList.length - 1} bônus também inclusos no Plano Pro
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {bonusList.slice(1).map(([img, titulo, , valor], i) => (
+            <div
+              key={titulo as string}
+              className="surface-card flex flex-col p-3 text-center"
+            >
               <img
                 src={img as string}
                 alt={titulo as string}
@@ -759,21 +792,20 @@ function Index() {
                 fetchPriority="low"
                 width={512}
                 height={512}
-                className="mx-auto mt-2 aspect-square w-full rounded-xl object-cover"
+                className="mx-auto aspect-square w-full rounded-xl object-cover"
               />
-              <span className="brand-tag mt-3 inline-block rounded-full px-3 py-1 text-[0.65rem] font-bold">
-                BÔNUS {i + 1}
+              <span className="brand-tag mx-auto mt-2 inline-block rounded-full px-2.5 py-0.5 text-[0.6rem] font-bold">
+                BÔNUS {i + 2}
               </span>
-              <h3 className="mt-2 text-base font-semibold">{titulo}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
-              <p className="mt-2 text-sm">
+              <h3 className="mt-2 text-[0.8rem] font-semibold leading-snug">{titulo}</h3>
+              <p className="mt-auto pt-2 text-xs">
                 {valor ? (
                   <>
                     <span className="text-muted-foreground line-through">{valor}</span>{" "}
                     <span className="font-display font-bold text-primary">GRÁTIS</span>
                   </>
                 ) : (
-                  <span className="font-display font-bold text-primary">INCLUSO NO PLANO PRO</span>
+                  <span className="font-display font-bold text-primary">INCLUSO NO PRO</span>
                 )}
               </p>
             </div>
@@ -803,14 +835,6 @@ function Index() {
             Para quem quer ir além do mapa individual: entender os mecanismos, comparar alvos
             e revisar as principais classes com materiais que se complementam.
           </p>
-          <div className="mt-4 rounded-xl border border-primary/25 bg-primary/5 p-3">
-            <p className="text-sm font-semibold text-primary">Do mecanismo à revisão, em um pacote só</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              Use os mapas para estudar cada tema, consulte a tabela para relacionar receptores
-              e alvos, retome o conjunto no pôster e revise também com os audiobooks. Os bônus
-              ampliam a consulta sem trocar o conteúdo direto por mais capítulos de texto corrido.
-            </p>
-          </div>
           <picture className="contents">
           <source srcSet={produtoPrincipalAvif} type="image/avif" />
           <img
@@ -831,13 +855,10 @@ function Index() {
                 <span>{i}</span>
               </li>
             ))}
-            {bonusBullets.map((titulo, i) => (
+            {bonusBullets.map((titulo) => (
               <li key={titulo} className="flex gap-2 text-sm">
                 <span className="text-accent">🎁</span>
-                <div>
-                  <span className="font-semibold">{titulo}</span>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{aplicacoesBonus[i]}</p>
-                </div>
+                <span className="font-semibold">{titulo}</span>
               </li>
             ))}
           </ul>
@@ -850,6 +871,10 @@ function Index() {
               href={CHECKOUT_PRO}
             />
           </div>
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs font-semibold text-muted-foreground">
+            <ShieldCheck className="shrink-0 text-primary" size={16} strokeWidth={1.8} aria-hidden="true" />
+            Garantia de 14 dias: não gostou, devolvemos 100%
+          </p>
         </div>
 
         {/* BÁSICO */}
@@ -880,6 +905,10 @@ function Index() {
               }}
             />
           </div>
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs font-semibold text-muted-foreground">
+            <ShieldCheck className="shrink-0 text-primary" size={16} strokeWidth={1.8} aria-hidden="true" />
+            Garantia de 14 dias: não gostou, devolvemos 100%
+          </p>
         </div>
 
         <p className="mt-5 text-center text-sm text-muted-foreground">

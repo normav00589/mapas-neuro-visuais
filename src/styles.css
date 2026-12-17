@@ -281,7 +281,7 @@
   --card-foreground: var(--brand-night);
   --primary: var(--brand-blue);
   --primary-foreground: var(--brand-white);
-  --muted-foreground: color-mix(in srgb, var(--brand-mid) 88%, var(--brand-blue));
+  --muted-foreground: color-mix(in srgb, var(--brand-mid) 60%, var(--brand-night));
   --accent: var(--brand-blue);
   --accent-foreground: var(--brand-white);
   --border: oklch(0.891794 0.025579 240.6847);
